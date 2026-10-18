@@ -333,6 +333,16 @@ grep -c 'Failed' log   # 无匹配时输出 "0" 且退出码 1
 
 - `authHeaders()` 返回联合类型时展开进 headers 会触发 TS 报错，需显式标注 `(): Record<string, string>`
 - Python 3.14 + passlib 的 bcrypt 后端不兼容，直接用 `bcrypt` 库
+
+### `requirements.txt` 不完整（新机器/新 venv 部署必踩）
+
+仓库里的 `requirements.txt` 缺少代码实际引用的包，照它装完启动即报 `ModuleNotFoundError`。服务器 venv 是手动补装的，**一直没写回文件**。缺：`sqlalchemy`、`python-jose[cryptography]`、`bcrypt`、`python-docx`、`numpy`、`pandas`（外加技术栈表里的 `pypdf`）。
+
+> 2026-10-17 核对确认仍缺。建议补齐 requirements.txt，避免下次重建环境再踩。
+
+### 本地 8001 vs 生产 8000 的 rewrite 差异
+
+`next.config.js` 的 `/api/*` rewrite 指向 `localhost:8001`（本地开发端口），生产后端跑 8000。生产因 Nginx 直接接管 `/api/` 不受影响，但**绕过 Nginx 直连 3000 端口时 `/api/*` 会 502**。改动时别把 rewrite 目标误当成生产端口。
 - Python 3.14 装不上 pydantic-core 预编译包时，放宽版本约束让 pip 找兼容版本
 - 图片不做 OCR，AI 读不到图中文字；扫描版 PDF 无文字层也提取不到
 
