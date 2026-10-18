@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { DMAIC_COLORS } from '@/lib/design-tokens';
 
 interface AIEnhancement {
   tool: string;
@@ -18,11 +19,11 @@ interface Phase {
 }
 
 const phaseColors: Record<string, string> = {
-  define: 'from-blue-500 to-blue-600',
-  measure: 'from-teal-500 to-teal-600',
-  analyze: 'from-amber-500 to-amber-600',
-  improve: 'from-emerald-500 to-emerald-600',
-  control: 'from-purple-500 to-purple-600',
+  define: DMAIC_COLORS.define.gradient,
+  measure: DMAIC_COLORS.measure.gradient,
+  analyze: DMAIC_COLORS.analyze.gradient,
+  improve: DMAIC_COLORS.improve.gradient,
+  control: DMAIC_COLORS.control.gradient,
 };
 
 const phaseIcons: Record<string, string> = {
@@ -229,7 +230,7 @@ export default function MethodologyPage() {
           </p>
           <a
             href="/tools/quality-toolbox"
-            className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-500 to-indigo-600 text-white font-medium text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-mckinsey-teal to-cyan-500 text-white font-medium text-lg shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
           >
             <span className="text-2xl">🧰</span>
             <span>打开质量工具箱</span>

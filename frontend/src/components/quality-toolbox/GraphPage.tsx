@@ -13,6 +13,11 @@ export default function GraphPage() {
   const phaseWidth = 200
   const totalWidth = dmaicPhases.length * phaseWidth
 
+  // 连接线色带 —— 与各阶段圆点共用同一套 DMAIC 配色（改色自动同步）
+  const axisGradient = `linear-gradient(to right, ${dmaicPhases
+    .map((p, i) => `${p.color} ${(i / (dmaicPhases.length - 1)) * 100}%`)
+    .join(', ')})`
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <h1 className="text-3xl font-bold mb-2">🗺️ DMAIC 知识图谱</h1>
@@ -28,7 +33,10 @@ export default function GraphPage() {
           {/* Phase axis */}
           <div className="flex items-center justify-between mb-12 px-8">
             {/* Connecting line */}
-            <div className="absolute top-12 left-12 right-12 h-1 bg-gradient-to-r from-purple-500 via-blue-500 via-amber-500 via-green-500 to-red-500 rounded-full opacity-30" />
+            <div
+              className="absolute top-12 left-12 right-12 h-1 rounded-full opacity-30"
+              style={{ background: axisGradient }}
+            />
 
             {dmaicPhases.map((phase, i) => (
               <motion.div
