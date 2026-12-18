@@ -121,6 +121,7 @@ api/v1/
   billing.py        订单、订阅、支付回调、用户反馈
   coach.py          AI 教练（双模式）
   eightd.py         独立 8D 工具（分节 AI 辅助、审核、Word 导出）
+  supplier8d.py     供应商 8D 审核（/ai/supplier-8d：review 需登录，demo 公开）
   doe.py            DOE 设计生成、效应分析、AI 解读
   ai.py             鱼骨图 / 5Why / 帕累托（另一会话开发）
   fmea.py           FMEA AP/标准/失效分析（另一会话开发）
@@ -138,6 +139,9 @@ services/
   deepseek.py       另一会话的 DeepSeek 封装（含 JSON 模式）
   fallback_knowledge.py  AI 失败时的本地知识库兜底
   fmea_logic.py     FMEA 规则计算
+  supplier8d.py     供应商 8D 审核核心：36 条准则（18 MUST/18 SHOULD）、文本提取（PPTX 不依赖 python-pptx）、
+                    评分与结论（AI 只判逐条，结论由代码算）、要求函；示例数据 supplier8d_demo.json（虚构）
+                    规则测试：tests/test_supplier8d_rules.py（纯 Python，可加 --api URL 测接口）
 
 models/
   user.py       User, UserProgress, UserFavorite, SMSCode, UserRole
@@ -166,6 +170,7 @@ models/
 | `/coach` | AI 教练（帮我做 / 教我做 双模式） |
 | `/tools` | 工具集总览（智能推荐搜索栏 + 分类筛选） |
 | `/tools/8d` | 独立 8D 工具（D0-D8 分节 + AI 辅助 + AI 审核 + Word 导出） |
+| `/tools/supplier-8d` | 供应商 8D 审核（上传/粘贴 → 逐条评分卡 + 规则结论 + 要求函；示例无需登录） |
 | `/tools/ai-doe` | DOE 三步流程（设计 → 录入 → 分析） |
 | `/tools/ai-spc` `/tools/ai-msa` | iframe 嵌入 Dash 应用 |
 | `/tools/ai-dfmea` `/tools/ai-pfmea` | FMEA 向导 |
@@ -269,7 +274,7 @@ if "app.api.v1.newmodule" not in current:
 # 写回
 ```
 
-当前应注册的 router：`tools, coach, methodology, auth, users, cases, files, export, data_analysis, paywall, ai, fmea, doe, eightd, case_analysis, billing`
+当前应注册的 router：`tools, coach, methodology, auth, users, cases, files, export, data_analysis, paywall, ai, fmea, doe, eightd, case_analysis, billing, supplier8d`
 
 ### 规则 2：任何文件都先读后写，不要凭本地副本覆盖服务器
 

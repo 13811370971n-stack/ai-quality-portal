@@ -21,6 +21,7 @@ from app.api.v1.doe import router as doe_router
 from app.api.v1.eightd import router as eightd_router
 from app.api.v1.case_analysis import router as case_analysis_router
 from app.api.v1.billing import router as billing_router
+from app.api.v1.supplier8d import router as supplier8d_router
 
 router = APIRouter()
 
@@ -59,3 +60,6 @@ router.include_router(case_analysis_router, prefix="/cases", tags=["Case Analysi
 
 # Billing, subscription, feedback (P3)
 router.include_router(billing_router, prefix="/billing", tags=["Billing & Feedback"])
+
+# Supplier 8D review (ported from RCA Coach)
+router.include_router(supplier8d_router, prefix="/ai/supplier-8d", tags=["AI Supplier 8D"])

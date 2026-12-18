@@ -20,6 +20,7 @@ async def call_deepseek(
     temperature: float = 0.7,
     max_tokens: int = 2000,
     response_format: Optional[str] = None,
+    timeout: float = DEFAULT_TIMEOUT,
 ) -> dict:
     """
     Call DeepSeek API and return parsed response.
@@ -47,7 +48,7 @@ async def call_deepseek(
         payload["response_format"] = {"type": "json_object"}
     
     try:
-        async with httpx.AsyncClient(timeout=DEFAULT_TIMEOUT) as client:
+        async with httpx.AsyncClient(timeout=timeout) as client:
             response = await client.post(DEEPSEEK_API_URL, headers=headers, json=payload)
             
             if response.status_code != 200:

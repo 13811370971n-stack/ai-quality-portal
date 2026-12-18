@@ -85,7 +85,12 @@ const allTools = [
   {
     id: '8d-report', name: '8D \u62a5\u544a\u5de5\u5177', name_zh: '\u7ed3\u6784\u5316 8D + AI \u8f85\u52a9',
     description: 'D0-D8 \u5206\u8282\u586b\u5199\uff0c\u6bcf\u8282 AI \u8f85\u52a9\uff08\u5e2e\u4f60\u505a/\u6559\u4f60\u505a\uff09\uff0cAI \u5ba1\u6838\u903b\u8f91\u4e00\u81f4\u6027\uff0c\u4e00\u952e\u5bfc\u51fa Word\u3002',
-    category: 'fmea', status: 'active', route: '/tools/8d', icon: '\U0001f4cb',
+    category: 'fmea', status: 'active', route: '/tools/8d', icon: '📋',
+  },
+  {
+    id: 'supplier-8d-review', name: '供应商 8D 审核', name_zh: 'AI 逐条评审 + 规则判定',
+    description: '上传供应商 8D 报告，按 D1–D8 共 36 条准则逐条打分并标注页码；由规则判定退回/有条件接受/接受，自动生成补充要求函。',
+    category: 'ai-tools', status: 'active', route: '/tools/supplier-8d', icon: '🔎',
   },
 
   // Statistical Tools
