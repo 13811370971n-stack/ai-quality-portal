@@ -5,12 +5,16 @@ import { useRouter } from 'next/router';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 
-const navItems = [
+type NavItem = { href: string; label: string; raw?: boolean };
+
+const navItems: NavItem[] = [
   { href: '/', label: '首页' },
   { href: '/cases', label: '工作台' },
   { href: '/tools', label: 'AI工具集' },
   { href: '/coach', label: 'AI教练' },
   { href: '/methodology', label: '方法论' },
+  // 题库是独立子应用（/bank/ 由 nginx 反代到题库服务），不走 Next 路由，用普通 <a>
+  { href: '/bank/', label: '题库', raw: true },
   { href: '/about', label: '关于' },
 ];
 
@@ -54,16 +58,27 @@ export default function Navbar() {
           <ul className="flex items-center gap-8">
             {allNavItems.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={`text-sm font-medium transition-colors duration-200 ${
-                    router.pathname === item.href
-                      ? scrolled ? 'text-mckinsey-navy border-b-2 border-mckinsey-gold pb-1' : 'text-white border-b-2 border-mckinsey-gold pb-1'
-                      : scrolled ? 'text-mckinsey-muted hover:text-mckinsey-navy' : 'text-white/70 hover:text-white'
-                  }`}
-                >
-                  {item.label}
-                </Link>
+                {item.raw ? (
+                  <a
+                    href={item.href}
+                    className={`text-sm font-medium transition-colors duration-200 ${
+                      scrolled ? 'text-mckinsey-muted hover:text-mckinsey-navy' : 'text-white/70 hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className={`text-sm font-medium transition-colors duration-200 ${
+                      router.pathname === item.href
+                        ? scrolled ? 'text-mckinsey-navy border-b-2 border-mckinsey-gold pb-1' : 'text-white border-b-2 border-mckinsey-gold pb-1'
+                        : scrolled ? 'text-mckinsey-muted hover:text-mckinsey-navy' : 'text-white/70 hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -143,13 +158,19 @@ export default function Navbar() {
           <ul className="space-y-3">
             {allNavItems.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="nav-link block"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {item.label}
-                </Link>
+                {item.raw ? (
+                  <a href={item.href} className="nav-link block" onClick={() => setMobileOpen(false)}>
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className="nav-link block"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>

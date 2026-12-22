@@ -27,6 +27,7 @@ export default function Footer() {
               <li><a href="/tools" className="hover:text-white transition-colors">AI工具集</a></li>
               <li><a href="/coach" className="hover:text-white transition-colors">AI教练</a></li>
               <li><a href="/methodology" className="hover:text-white transition-colors">DMAIC方法论</a></li>
+              <li><a href="/bank/" className="hover:text-white transition-colors">六西格玛题库</a></li>
             </ul>
           </div>
 
