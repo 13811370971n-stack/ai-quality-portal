@@ -13,6 +13,7 @@ const navItems: NavItem[] = [
   { href: '/tools', label: 'AI工具集' },
   { href: '/coach', label: 'AI教练' },
   { href: '/methodology', label: '方法论' },
+  { href: '/learn/mbb', label: 'MBB 学习' },
   // 题库是独立子应用（/bank/ 由 nginx 反代到题库服务），不走 Next 路由，用普通 <a>
   { href: '/bank/', label: '题库', raw: true },
   { href: '/about', label: '关于' },

@@ -1,0 +1,345 @@
+[
+ {
+  "id": "SML-CASE",
+  "titleEn": "Supreme Motors Limited — Performance-based Case",
+  "titleCn": "Supreme Motors 绩效案例",
+  "source": "L02《Becoming a Certified Six Sigma Master Black Belt》",
+  "pages": "题面：印刷 p346–348；参考答案：印刷 p360–363",
+  "instructions": {
+   "en": [
+    "Read Part-A of the case carefully and make notes if required.",
+    "Based on the information given in Part-A of the case, answer the question(s) given at the end of this Part-A.",
+    "After answering the question(s) from Part-A only, read Part-B of the case.",
+    "Now answer the question related to Part-B of the case."
+   ],
+   "zh": [
+    "仔细阅读 Part-A，并按需做笔记。",
+    "仅根据 Part-A 所给信息，回答该部分末尾的问题。",
+    "完成 Part-A 的问题后，再阅读 Part-B。",
+    "最后回答 Part-B 的问题。"
+   ]
+  },
+  "languages": {
+   "en": {
+    "partA": {
+     "title": "Part-1A · Select Four Projects Out of Six",
+     "context": [
+      "Supreme Motors Limited (SML) is a commercial vehicle company with an annual turnover of about US$3.3 billion. It has a design and development center and 7 manufacturing plants located in India and China. The company has been enjoying a market share of about 34% in commercial vehicles of various ranges but off late, the share has been fluctuating due to increased competition. The company is certified to IATF 16949 and has recently embraced the Six Sigma initiative.",
+      "The main strategic objectives spelt out by the top management are:",
+      "SML has aggressive plans to introduce six new models in the next three years and their design team is hard pressed to achieve this. The company still tends to work in silos when it comes to new projects. As a result, when the plant gets machinery, sometimes, the operating managers see the machines for the first time.",
+      "The company has assigned resources and hired an expert Six Sigma consultant/trainer and also employed a few experienced black belts to internally drive project selection, monitoring, and support. After starting implementation of Six Sigma, the company has conducted Six Sigma Green Belt training and initiated a total of 70 projects at various locations. In the first wave of the Six Sigma installation at one of its plant locations, the following projects have been short listed:"
+     ],
+     "strategicObjectives": [
+      "Improvement in the supply chain performance.",
+      "Increased, sustainable, and consistent improvement in market share by making vehicles which are world class.",
+      "Improvement of delivery performance to avoid loss of market share.",
+      "Reduction of operating cost to improve profit margins.",
+      "Cultural transition from conventional to structured, systematic, and team-based approach to problem-solving."
+     ],
+     "projects": [
+      {
+       "n": 1,
+       "title": "Supply chain performance",
+       "detail": "Improvement in supply chain performance of an important vehicle component and reduction of ppm from 25,000 to 2,500."
+      },
+      {
+       "n": 2,
+       "title": "Broach tool life",
+       "detail": "Improvement in tool life of broaches (a type of cutting tool which is expensive) to reduce overall annual tool cost by US$30,000."
+      },
+      {
+       "n": 3,
+       "title": "Engine leaks",
+       "detail": "Eliminate/reduce engine leaks from 35 repairs per 100 (RPH) to 10 RPH."
+      },
+      {
+       "n": 4,
+       "title": "Heat treatment power consumption",
+       "detail": "Reduce power consumption in heat treatment by 15%, resulting in annual savings of US$18,000 approximately."
+      },
+      {
+       "n": 5,
+       "title": "Gear machining changeover time",
+       "detail": "Reduce changeover (set-up) time in gear machining shop from 120 minutes to 30 minutes."
+      },
+      {
+       "n": 6,
+       "title": "Recruitment cycle time",
+       "detail": "Reduce time to recruit engineers and managers from 110 days to 75 days."
+      }
+     ],
+     "question": "Due to resource and training constraints, the plant manager has asked you to select four projects out of six. Which of the projects would you recommend for implementation? Justify your selection with rationale.",
+     "answer": {
+      "title": "Possible Solution to Part-1A · Selection of 4 Projects Out of 6",
+      "inputs": [
+       "Aggressive plans to introduce six new models in the next three years and the design team is hard pressed to achieve this.",
+       "The company still tends to work in silos when it comes to new projects."
+      ],
+      "assessment": [
+       {
+        "n": 1,
+        "project": "Supply chain performance improvement",
+        "linkage": "Strong to objectives 1 and 3, and moderate to other objectives.",
+        "decision": "Select for intervention: Yes."
+       },
+       {
+        "n": 2,
+        "project": "Broach tool life improvement",
+        "linkage": "Strong to cost reduction, weak or none to others.",
+        "decision": "Select for intervention: Yes."
+       },
+       {
+        "n": 3,
+        "project": "Eliminate/reduce engine leaks from 35 RPH to 10 RPH",
+        "linkage": "Strong to objectives 2 and 3, and moderate to objectives 4 and 5.",
+        "decision": "Select: important for world-class products and better delivery."
+       },
+       {
+        "n": 4,
+        "project": "Reduce power consumption in heat treatment by 15% with annual savings of US$18,000 approximately",
+        "linkage": "Strong to objective 4, weak or none to others.",
+        "decision": "Defer: project 2 saves more."
+       },
+       {
+        "n": 5,
+        "project": "Reduce changeover (set-up) time in gear machining shop from 120 minutes to 30 minutes",
+        "linkage": "Moderate to objectives 5 and 4.",
+        "decision": "Defer: project 6 has a larger impact; project 5 has more of a local impact in one department."
+       },
+       {
+        "n": 6,
+        "project": "Reduce time to recruit engineers and managers from 110 days to 75 days",
+        "linkage": "Strong to objective 5, moderate or weak to others.",
+        "decision": "Select: compared with project 5, this has an overall impact on company performance and is important for cultural change."
+       }
+      ],
+      "conclusion": "The four projects recommended for implementation are 1, 2, 3, and 6."
+     }
+    },
+    "partB": {
+     "title": "Part-1B · Intervene in Two Projects",
+     "context": [
+      "The company management has selected the following four projects out of the six mentioned in Part-1A:"
+     ],
+     "selectedProjects": [
+      "Improvement in supply chain performance of an important vehicle component and reduction of ppm from 25,000 to 2,500.",
+      "Improvement in tool life of broaches to reduce overall annual tool cost by US$30,000.",
+      "Eliminate/reduce engine leaks from 35 RPH to 10 RPH.",
+      "Reduce changeover (set-up) time in gear machining shop from 120 minutes to 30 minutes."
+     ],
+     "statusTitle": "After 6 weeks of start of the projects, the status of the four projects has been summarized below.",
+     "statuses": [
+      {
+       "n": 1,
+       "title": "Improvement in supply chain performance",
+       "summary": "The belt has started working on the project. He is struggling to get support from the team members. The team members are saying that the priority given by their bosses is different, and they cannot spend the necessary time and attention on the Six Sigma project activities. The belt has visited two of the suppliers. One of the suppliers has responded with a very casual response, whereas the other supplier has assigned the responsibility to the quality engineer for supporting the project. There are three more suppliers for him to visit."
+      },
+      {
+       "n": 2,
+       "title": "Tool life improvement",
+       "summary": "The belt and the team seem to have started working on the project. However, they are unable to figure out which Six Sigma tools they can use on the project. The technical support manager from the broaching tool manufacturer has informed them that they are already using the cutting tool at its optimum life."
+      },
+      {
+       "n": 3,
+       "title": "Reduce engine leaks",
+       "summary": "The project leader has been asked to attend to an urgent customer complaint. He has therefore delegated the task for the next month to his team members. The team members have performed a Pareto analysis of the leaks and identified the top three leak locations. Based on the fishbone diagram, they are saying that two of the leaks are due to supplier defects, and they are confident that the parts manufactured in-house are okay. They have issued an email to the supplier quality engineer to initiate necessary action at the supplier’s end."
+      },
+      {
+       "n": 4,
+       "title": "Reduce changeover (set-up) time",
+       "summary": "The belt and the team had started working on this project with great excitement. The project sponsor recently attended a New Product Introduction meeting and came to know that Engineering is considering a change in design and feels that the product is likely to change in the next 1 to 2 years. The sponsor and team are half-hearted on the project as they feel that the efforts may be wasted. Also, one of the team members left the company last month just after the project started. There is hardly any progress on the project."
+      }
+     ],
+     "question": "As MBB, you are expected to intervene in two of the projects. Which of the projects would you intervene in? Justify your selection for interventions. Explain the approach you would follow for intervention.",
+     "answer": {
+      "title": "Possible Solution to Part-1B and the Related Discussion",
+      "intro": "For MBB intervention, consider control-impact logic and the current priorities of the company in the dynamic situation.",
+      "assessments": [
+       {
+        "n": 1,
+        "title": "Supply chain improvement",
+        "discussion": "The MBB needs to intervene as the project is suffering due to organizational blocks. The project leader is not getting support due to lack of priority. The MBB needs to work with the project champion and sponsor for prioritizing and allocating resources who will contribute."
+       },
+       {
+        "n": 2,
+        "title": "Tool life improvement",
+        "discussion": "The MBB needs to intervene as the belt and the team is struggling to understand which tools to use to make progress on the project. The technical support manager’s input is somewhat demoralizing for the team, and therefore the challenge must be accepted to create a Six Sigma success story."
+       },
+       {
+        "n": 3,
+        "title": "Reduction in engine leaks",
+        "discussion": "This does not need intervention as the project seems to be moving in the right direction. Moreover, the MBB may not be able to change the situation as urgent work at the customer needs to be attended to."
+       },
+       {
+        "n": 4,
+        "title": "Reduce changeover time",
+        "discussion": "The project priority seems to be changing and it is not of much help for the MBB to intervene. It may be best to wait for some time until the priority is clear."
+       }
+      ],
+      "conclusion": "Intervene in projects 1 and 2. For project 1, remove organizational blocks by aligning priorities and securing resources with the champion and sponsor. For project 2, coach the team on appropriate Six Sigma tools and reframe the manufacturer’s statement as a challenge to improve beyond the current optimum."
+     }
+    }
+   },
+   "zh": {
+    "partA": {
+     "title": "Part-1A · 从六个项目中选择四个",
+     "context": [
+      "Supreme Motors Limited（SML）是一家商用车公司，年营业额约 33 亿美元，在印度和中国设有设计研发中心及 7 家制造工厂。公司各系列商用车的市场份额曾约为 34%，但近期因竞争加剧而波动。公司已通过 IATF 16949 认证，并最近开始推行六西格玛。",
+      "高层管理者提出的主要战略目标如下：",
+      "SML 计划在未来三年推出六款新车型，目标激进，设计团队压力很大。公司在新项目上仍倾向于各自为政。因此，有时工厂收到设备后，运营管理人员才第一次见到这些机器。",
+      "公司已投入资源，聘请六西格玛专家顾问/培训师，并聘用若干经验丰富的黑带，在内部推动项目选择、监控与支持。公司已开展六西格玛绿带培训，并在多个地点启动共 70 个项目。在某一工厂的首轮六西格玛推进中，以下项目进入初选名单："
+     ],
+     "strategicObjectives": [
+      "提升供应链绩效。",
+      "通过打造世界级车辆，持续、稳定地提高市场份额。",
+      "提升交付绩效，避免市场份额流失。",
+      "降低运营成本，提高利润率。",
+      "推动文化转型，从传统方式转向结构化、系统化、团队化的问题解决方式。"
+     ],
+     "projects": [
+      {
+       "n": 1,
+       "title": "供应链绩效",
+       "detail": "提升某一重要汽车零部件的供应链绩效，将 ppm 从 25,000 降至 2,500。"
+      },
+      {
+       "n": 2,
+       "title": "拉刀寿命",
+       "detail": "提高拉刀（一种昂贵的切削工具）的寿命，使全年刀具总成本降低 30,000 美元。"
+      },
+      {
+       "n": 3,
+       "title": "发动机泄漏",
+       "detail": "消除或减少发动机泄漏，将 RPH（每 100 辆的维修数）从 35 降至 10。"
+      },
+      {
+       "n": 4,
+       "title": "热处理耗电量",
+       "detail": "将热处理耗电量降低 15%，每年约节省 18,000 美元。"
+      },
+      {
+       "n": 5,
+       "title": "齿轮加工换型时间",
+       "detail": "将齿轮加工车间的换型（准备）时间从 120 分钟缩短至 30 分钟。"
+      },
+      {
+       "n": 6,
+       "title": "招聘周期",
+       "detail": "将工程师和管理人员的招聘时间从 110 天缩短至 75 天。"
+      }
+     ],
+     "question": "受资源和培训限制，工厂经理要求你从六个项目中选择四个。你建议实施哪些项目？请用理由说明你的选择。",
+     "answer": {
+      "title": "Part-1A 参考解答 · 从六个项目中选择四个",
+      "inputs": [
+       "公司计划在未来三年推出六款新车型，设计团队压力很大。",
+       "公司在新项目上仍倾向于各自为政。"
+      ],
+      "assessment": [
+       {
+        "n": 1,
+        "project": "供应链绩效改善",
+        "linkage": "与战略目标 1、3 强相关，与其他目标中度相关。",
+        "decision": "选择干预：是。"
+       },
+       {
+        "n": 2,
+        "project": "拉刀寿命改善",
+        "linkage": "与降本强相关，与其他目标弱相关或无关。",
+        "decision": "选择干预：是。"
+       },
+       {
+        "n": 3,
+        "project": "将发动机泄漏从 35 RPH 降至 10 RPH",
+        "linkage": "与战略目标 2、3 强相关，与目标 4、5 中度相关。",
+        "decision": "选择：对世界级产品和更佳交付很重要。"
+       },
+       {
+        "n": 4,
+        "project": "将热处理耗电量降低 15%，每年约节省 18,000 美元",
+        "linkage": "与战略目标 4 强相关，与其他目标弱相关或无关。",
+        "decision": "暂缓：项目 2 的节省更多。"
+       },
+       {
+        "n": 5,
+        "project": "将齿轮加工换型时间从 120 分钟缩短至 30 分钟",
+        "linkage": "与战略目标 5、4 中度相关。",
+        "decision": "暂缓：项目 6 影响更大；项目 5 更多是单一部门的局部影响。"
+       },
+       {
+        "n": 6,
+        "project": "将工程师和管理人员招聘时间从 110 天缩短至 75 天",
+        "linkage": "与战略目标 5 强相关，与其他目标中度或弱相关。",
+        "decision": "选择：与项目 5 相比，该项目对公司整体绩效影响更大，并且对文化转型很重要。"
+       }
+      ],
+      "conclusion": "建议实施的项目为 1、2、3、6。"
+     }
+    },
+    "partB": {
+     "title": "Part-1B · 选择两个项目进行干预",
+     "context": [
+      "公司管理层已从 Part-1A 的六个项目中选出以下四个项目："
+     ],
+     "selectedProjects": [
+      "提升某一重要汽车零部件的供应链绩效，将 ppm 从 25,000 降至 2,500。",
+      "提高拉刀寿命，使全年刀具总成本降低 30,000 美元。",
+      "消除或减少发动机泄漏，将 RPH 从 35 降至 10。",
+      "将齿轮加工车间的换型（准备）时间从 120 分钟缩短至 30 分钟。"
+     ],
+     "statusTitle": "项目启动六周后，四个项目的状态汇总如下。",
+     "statuses": [
+      {
+       "n": 1,
+       "title": "供应链绩效改善",
+       "summary": "黑带已开始项目工作，但难以获得团队成员支持。成员表示，上级给出的优先级不同，他们无法投入必要时间和精力。黑带已走访两家供应商，其中一家回应很随意，另一家则指定质量工程师支持项目。他还有三家供应商需要走访。"
+      },
+      {
+       "n": 2,
+       "title": "拉刀寿命改善",
+       "summary": "黑带和团队似乎已经启动项目，但不清楚可以使用哪些六西格玛工具。拉刀制造商的技术支持经理告知，他们目前已经把切削刀具使用在最佳寿命状态。"
+      },
+      {
+       "n": 3,
+       "title": "减少发动机泄漏",
+       "summary": "项目负责人被要求处理一起紧急客户投诉，因此将未来一个月的任务委托给团队成员。团队已完成泄漏柏拉图分析，识别出前三个泄漏部位。根据鱼骨图，他们认为其中两处泄漏由供应商缺陷造成，并确信内部制造的零件没有问题。他们已向供应商质量工程师发邮件，要求供应商端采取必要措施。"
+      },
+      {
+       "n": 4,
+       "title": "缩短换型（准备）时间",
+       "summary": "黑带和团队起初带着很大热情启动项目。项目发起人最近参加新产品导入会议，得知工程部门正在考虑设计变更，产品可能在未来 1 至 2 年内改变。发起人和团队担心努力白费，因此积极性不高。此外，一名团队成员在项目刚启动后离职，项目几乎没有进展。"
+      }
+     ],
+     "question": "作为 MBB，你需要对其中两个项目进行干预。你会选择哪些项目？请说明干预选择的理由，并解释你将采取的干预方法。",
+     "answer": {
+      "title": "Part-1B 参考解答与讨论",
+      "intro": "MBB 干预应结合控制—影响逻辑，以及公司在动态环境下的当前优先级。",
+      "assessments": [
+       {
+        "n": 1,
+        "title": "供应链改善",
+        "discussion": "需要 MBB 干预，因为项目受到组织障碍影响。由于优先级不足，项目负责人得不到支持。MBB 应与项目冠军和发起人合作，确定优先级并分配能够投入的资源。"
+       },
+       {
+        "n": 2,
+        "title": "拉刀寿命改善",
+        "discussion": "需要 MBB 干预，因为黑带和团队不清楚该用哪些工具推动项目。技术支持经理的话让团队有些泄气，因此必须接受挑战，创造一个六西格玛成功案例。"
+       },
+       {
+        "n": 3,
+        "title": "减少发动机泄漏",
+        "discussion": "无需干预，项目似乎正沿正确方向推进；而且客户紧急工作需要处理，MBB 也未必能改变这一局面。"
+       },
+       {
+        "n": 4,
+        "title": "缩短换型时间",
+        "discussion": "项目优先级似乎正在变化，MBB 介入帮助不大。最好等待一段时间，直到优先级明确。"
+       }
+      ],
+      "conclusion": "应对项目 1 和项目 2 进行干预。项目 1：与冠军和发起人对齐优先级、落实资源，消除组织障碍。项目 2：辅导团队选择合适的六西格玛工具，并把制造商“已处于最佳寿命”的说法转化为挑战，推动团队超越当前最优水平。"
+     }
+    }
+   }
+  }
+ }
+]
