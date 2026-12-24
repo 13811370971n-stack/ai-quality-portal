@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/contexts/AuthContext';
+import { safeNextPath } from '@/lib/nextPath';
 
 export default function LoginPage() {
   const [mode, setMode] = useState<'email' | 'phone'>('email');
@@ -34,7 +35,7 @@ export default function LoginPage() {
     setError(''); setLoading(true);
     try {
       await login(email, password);
-      router.push('/');
+      router.push(safeNextPath(router.query.next));
     } catch (err: any) { setError(err.message); }
     finally { setLoading(false); }
   }
@@ -66,7 +67,7 @@ export default function LoginPage() {
     setError(''); setLoading(true);
     try {
       await loginWithPhone(phone, code);
-      router.push('/');
+      router.push(safeNextPath(router.query.next));
     } catch (err: any) { setError(err.message); }
     finally { setLoading(false); }
   }
@@ -155,7 +156,7 @@ export default function LoginPage() {
 
             <div className="mt-6 text-center text-sm text-mckinsey-muted">
               还没有账号？{' '}
-              <Link href="/register" className="text-mckinsey-teal hover:underline font-medium">邮箱注册</Link>
+              <Link href={typeof router.query.next === 'string' ? '/register?next=' + encodeURIComponent(router.query.next) : '/register'} className="text-mckinsey-teal hover:underline font-medium">邮箱注册</Link>
             </div>
           </div>
         </div>

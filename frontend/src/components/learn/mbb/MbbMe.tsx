@@ -116,9 +116,26 @@ export default function MbbMe() {
   const load = async () => {
     let local: MbbState | null = null;
     try { local = JSON.parse(localStorage.getItem('mbb_state_v1') || 'null'); } catch { local = null; }
-    const tk = localStorage.getItem('mbb_token') || '';
+    // 与 /bank/ 共用门户 auth_token（统一身份）
+    const tk = localStorage.getItem('auth_token') || localStorage.getItem('mbb_token') || '';
     let u = '';
-    try { u = JSON.parse(localStorage.getItem('mbb_user') || 'null')?.display || ''; } catch { u = ''; }
+    if (tk) {
+      try {
+        const me = await fetch('/api/v1/auth/me', { headers: { Authorization: 'Bearer ' + tk } });
+        if (me.ok) {
+          const p = await me.json();
+          u = p.nickname || p.email || p.phone || '';
+        } else if (me.status === 401) {
+          localStorage.removeItem('auth_token');
+          localStorage.removeItem('mbb_token');
+          setToken(''); setUser(''); setSt(local); setSource('local');
+          return;
+        }
+      } catch { /* 离线时回退本机缓存 */ }
+    }
+    if (!u) {
+      try { u = JSON.parse(localStorage.getItem('mbb_user') || 'null')?.display || ''; } catch { u = ''; }
+    }
     setToken(tk); setUser(u); setSt(local); setSource('local');
     if (tk) {
       try {
@@ -149,13 +166,13 @@ export default function MbbMe() {
     <div>
       <SectionTitle
         title="我的学习成果"
-        sub="直接读取题库（/bank/）的学习记录：做题、正确率、按来源/能力域分布、周打卡、范文与案例已读。不写入数据，只读展示。"
+        sub="使用 aidmaic.top 门户账号，直接读取题库（/bank/）的同一份学习记录：做题、正确率、按来源/能力域分布、周打卡、范文与案例已读。只读展示。"
       />
 
       {/* 同步状态 */}
       <div className="bg-mckinsey-navy text-white rounded-xl p-5 mb-5 flex flex-wrap items-center gap-4">
         <div className="flex-1 min-w-[240px]">
-          <div className="text-sm font-semibold">{token ? (user || '题库账号已登录') : '本机模式 · 未连接题库账号'}</div>
+          <div className="text-sm font-semibold">{token ? (user ? `门户账号 · ${user}` : '门户账号已登录') : '本机模式 · 未登录门户账号'}</div>
           <div className="text-xs text-white/60 mt-1">
             数据来源：{source === 'server' ? '云端同步（/bank/api/state）' : '本机浏览器 localStorage'}
             {sync ? ` · rev ${sync.rev} · 更新于 ${fmt(sync.updatedAt)}` : ''}
@@ -163,8 +180,8 @@ export default function MbbMe() {
           </div>
         </div>
         <button onClick={load} className="text-xs px-3 py-1.5 rounded-lg border border-white/20 hover:bg-white/10">刷新</button>
-        <a href="/bank/" className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-teal hover:bg-mckinsey-teal/90">
-          {token ? '打开题库' : '去题库登录'}
+        <a href={token ? '/bank/' : '/login?next=%2Flearn%2Fmbb'} className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-teal hover:bg-mckinsey-teal/90">
+          {token ? '打开题库' : '前往门户登录'}
         </a>
       </div>
 

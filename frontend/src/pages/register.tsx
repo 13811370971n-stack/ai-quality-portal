@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { useAuth } from '@/contexts/AuthContext';
+import { safeNextPath } from '@/lib/nextPath';
 
 export default function RegisterPage() {
   const [email, setEmail] = useState('');
@@ -30,7 +31,7 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       await register(email, password, nickname || undefined);
-      router.push('/');
+      router.push(safeNextPath(router.query.next));
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -118,7 +119,7 @@ export default function RegisterPage() {
 
             <div className="mt-6 text-center text-sm text-mckinsey-muted">
               已有账号？{' '}
-              <Link href="/login" className="text-mckinsey-teal hover:underline font-medium">
+              <Link href={typeof router.query.next === 'string' ? '/login?next=' + encodeURIComponent(router.query.next) : '/login'} className="text-mckinsey-teal hover:underline font-medium">
                 登录
               </Link>
             </div>
