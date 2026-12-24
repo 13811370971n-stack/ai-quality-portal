@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { MapEntry, MapsData, TreeNode } from './types';
 import { Chip, ErrorBox, Loading, SearchInput, SectionTitle, useJson } from './shared';
 
-type Props = { requestedId?: string | null };
+type Props = { requestedId?: string | null; onPractice?: (ch: string) => void };
 
 const norm = (s: string) => s.replace(/\s|·|\(|\)|（|）/g, '').toLowerCase();
 
@@ -104,7 +104,7 @@ function TreeView({
   );
 }
 
-export default function MbbMaps({ requestedId }: Props) {
+export default function MbbMaps({ requestedId, onPractice }: Props) {
   const { data, error, loading } = useJson<MapsData>('/mbb/maps-all.json');
   const [book, setBook] = useState<'ALL' | 'L02' | 'L01'>('ALL');
   const [series, setSeries] = useState<'ALL' | 'macro' | 'section' | 'chapter'>('ALL');
@@ -269,6 +269,10 @@ export default function MbbMaps({ requestedId }: Props) {
                     walk(langData.tree, '0');
                     setExpanded(set);
                   }} className="text-xs px-3 py-1.5 rounded-lg border border-mckinsey-border text-mckinsey-muted hover:border-mckinsey-teal">全部展开</button>
+                  {onPractice && entry.book === 'L02' && entry.series === 'chapter' && entry.num >= 1 && entry.num <= 26 && (
+                    <button onClick={() => onPractice(`Ch${entry.num}`)}
+                      className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-navy text-white hover:bg-mckinsey-navy/90">练本章题 →</button>
+                  )}
                   <a href={`/mbb/maps/${langData.file}`} download={langData.src}
                      className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-teal text-white hover:bg-mckinsey-teal/90">下载 .xmind</a>
                 </div>

@@ -6,7 +6,7 @@ import { Chip, ErrorBox, Loading, SearchInput, SectionTitle, useJson } from './s
 
 type Sub = 'terms' | 'chapters' | 'formulas' | 'l01only' | 'bytype';
 
-export default function MbbIndex({ onOpenMap }: { onOpenMap: (id: string) => void }) {
+export default function MbbIndex({ onOpenMap, onPractice }: { onOpenMap: (id: string) => void; onPractice?: (ch: string) => void }) {
   const { data, error, loading } = useJson<IndexData>('/mbb/index.json');
   const [sub, setSub] = useState<Sub>('terms');
   const [q, setQ] = useState('');
@@ -69,7 +69,7 @@ export default function MbbIndex({ onOpenMap }: { onOpenMap: (id: string) => voi
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px] text-sm">
               <thead className="bg-mckinsey-light text-xs text-mckinsey-muted">
-                <tr>{['L02 章', '主题', 'L02 页', 'L01 章 / 页', 'L01 导图'].map((h) => <th key={h} className="text-left px-4 py-2.5 font-medium">{h}</th>)}</tr>
+                <tr>{['L02 章', '主题', 'L02 页', 'L01 章 / 页', 'L01 导图', '章节练习'].map((h) => <th key={h} className="text-left px-4 py-2.5 font-medium">{h}</th>)}</tr>
               </thead>
               <tbody>
                 {chapters.map((r, i) => (
@@ -82,6 +82,12 @@ export default function MbbIndex({ onOpenMap }: { onOpenMap: (id: string) => voi
                       {r.l01map ? (
                         <button onClick={() => onOpenMap(r.l01map)} className="text-xs px-2 py-1 rounded-full bg-mckinsey-teal/10 border border-mckinsey-teal/30 text-mckinsey-teal hover:bg-mckinsey-teal hover:text-white">打开导图 ↗</button>
                       ) : <span className="text-xs text-mckinsey-muted">退回 L02 导图</span>}
+                    </td>
+                    <td className="px-4 py-2.5">
+                      {onPractice && r.l02ch !== 'Ch27' && (
+                        <button onClick={() => onPractice(r.l02ch)}
+                          className="text-xs px-2 py-1 rounded-full bg-mckinsey-navy/10 border border-mckinsey-navy/25 text-mckinsey-navy hover:bg-mckinsey-navy hover:text-white">练本章题 →</button>
+                      )}
                     </td>
                   </tr>
                 ))}

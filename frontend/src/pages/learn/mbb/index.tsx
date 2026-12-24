@@ -1,5 +1,6 @@
 import Head from 'next/head';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 import MbbMaps from '@/components/learn/mbb/MbbMaps';
 import MbbMapping from '@/components/learn/mbb/MbbMapping';
 import MbbIndex from '@/components/learn/mbb/MbbIndex';
@@ -44,10 +45,19 @@ const FEATURES: { tab: Tab; icon: string; title: string; desc: string; stat: str
 ];
 
 export default function MbbOverviewPage() {
+  const router = useRouter();
   const [tab, setTab] = useState<Tab>('overview');
   const [mapId, setMapId] = useState<string | null>(null);
 
+  useEffect(() => {
+    const m = router.query.map;
+    if (typeof m === 'string' && m) { setMapId(m); setTab('maps'); }
+  }, [router.query.map]);
+
   const openMap = (id: string) => { setMapId(id); setTab('maps'); };
+  const practiceChapter = (ch: string) => {
+    window.open(`/bank/?bank=MBB&book=L02&ch=${encodeURIComponent(ch)}`, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <>
@@ -152,14 +162,14 @@ export default function MbbOverviewPage() {
 
               <p className="text-xs text-mckinsey-muted leading-relaxed border-t border-mckinsey-border pt-6 mt-8">
                 内容由读书助手依据两本教材、ASQ BOK 与现有学习资料整理；本站与 ASQ 及任何认证机构无隶属关系。
-                考试形式、报名条件与可携带资料请以最新官方简章为准。题库 /bank/ 为独立子应用，账号与本站门户账号不互通。
+                考试形式、报名条件与可携带资料请以最新官方简章为准。题库 /bank/ 与本站共用门户账号，章页表与导图均可一键直达对应章节题目。
               </p>
             </div>
           )}
 
-          {tab === 'maps' && <MbbMaps requestedId={mapId} />}
+          {tab === 'maps' && <MbbMaps requestedId={mapId} onPractice={practiceChapter} />}
           {tab === 'mapping' && <MbbMapping />}
-          {tab === 'index' && <MbbIndex onOpenMap={openMap} />}
+          {tab === 'index' && <MbbIndex onOpenMap={openMap} onPractice={practiceChapter} />}
           {tab === 'bok' && <MbbBok onOpenMap={openMap} />}
           {tab === 'plan' && <MbbPlan />}
           {tab === 'essays' && <MbbEssays />}
