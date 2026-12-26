@@ -1,0 +1,917 @@
+{
+ "l02-macro-tree": {
+  "label": "L02 宏观全景 · 树形版",
+  "book": "L02",
+  "modes": {
+   "zh": {
+    "file": "l02-macro-tree-zh.webp",
+    "w": 1304,
+    "h": 1716
+   }
+  }
+ },
+ "l02-macro-radial": {
+  "label": "L02 宏观全景 · 放射脑图",
+  "book": "L02",
+  "modes": {
+   "zh": {
+    "file": "l02-macro-radial-zh.webp",
+    "w": 1388,
+    "h": 2193
+   }
+  }
+ },
+ "l02-macro-en": {
+  "label": "L02 Macro Map · English",
+  "book": "L02",
+  "modes": {
+   "en": {
+    "file": "l02-macro-en-en.webp",
+    "w": 1585,
+    "h": 2355
+   }
+  }
+ },
+ "l02-s1": {
+  "label": "第一部分 · 企业级规划 (Ch1-6, p3-42)",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-s1-bi.webp",
+    "w": 1460,
+    "h": 3422
+   },
+   "zh": {
+    "file": "l02-s1-zh.webp",
+    "w": 1306,
+    "h": 2284
+   },
+   "en": {
+    "file": "l02-s1-en.webp",
+    "w": 1528,
+    "h": 2775
+   }
+  }
+ },
+ "l02-s2": {
+  "label": "第二部分 · 组织能力 (Ch7-12, p55-90)",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-s2-bi.webp",
+    "w": 1502,
+    "h": 3273
+   },
+   "zh": {
+    "file": "l02-s2-zh.webp",
+    "w": 1331,
+    "h": 2108
+   },
+   "en": {
+    "file": "l02-s2-en.webp",
+    "w": 1531,
+    "h": 2594
+   }
+  }
+ },
+ "l02-s3": {
+  "label": "第三部分 · 项目组合管理 (Ch13-15, p101-125)",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-s3-bi.webp",
+    "w": 1600,
+    "h": 2812
+   },
+   "zh": {
+    "file": "l02-s3-zh.webp",
+    "w": 1328,
+    "h": 1896
+   },
+   "en": {
+    "file": "l02-s3-en.webp",
+    "w": 1580,
+    "h": 2224
+   }
+  }
+ },
+ "l02-s4": {
+  "label": "第四部分 · 培训设计 (Ch16-19, p135-144)",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-s4-bi.webp",
+    "w": 1426,
+    "h": 2264
+   },
+   "zh": {
+    "file": "l02-s4-zh.webp",
+    "w": 1205,
+    "h": 1510
+   },
+   "en": {
+    "file": "l02-s4-en.webp",
+    "w": 1553,
+    "h": 1805
+   }
+  }
+ },
+ "l02-s5": {
+  "label": "第五部分 · 辅导与指导 (Ch20-21, p151-161)",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-s5-bi.webp",
+    "w": 1505,
+    "h": 1438
+   },
+   "zh": {
+    "file": "l02-s5-zh.webp",
+    "w": 1254,
+    "h": 901
+   },
+   "en": {
+    "file": "l02-s5-en.webp",
+    "w": 1549,
+    "h": 1160
+   }
+  }
+ },
+ "l02-s6": {
+  "label": "第六部分 · 高级数据与分析 (Ch22-26, p169-307)",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-s6-bi.webp",
+    "w": 1452,
+    "h": 2600
+   },
+   "zh": {
+    "file": "l02-s6-zh.webp",
+    "w": 1292,
+    "h": 1733
+   },
+   "en": {
+    "file": "l02-s6-en.webp",
+    "w": 1426,
+    "h": 2039
+   }
+  }
+ },
+ "l02-s7": {
+  "label": "第七部分 · 案例与范文 (Ch27, p321+)",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-s7-bi.webp",
+    "w": 1454,
+    "h": 1882
+   },
+   "zh": {
+    "file": "l02-s7-zh.webp",
+    "w": 1263,
+    "h": 1237
+   },
+   "en": {
+    "file": "l02-s7-en.webp",
+    "w": 1502,
+    "h": 1469
+   }
+  }
+ },
+ "l02-ch01": {
+  "label": "Ch1 · 战略计划部署 (Strategic Plan Deployment)",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch01-bi.webp",
+    "w": 1350,
+    "h": 3240
+   },
+   "zh": {
+    "file": "l02-ch01-zh.webp",
+    "w": 1369,
+    "h": 2396
+   },
+   "en": {
+    "file": "l02-ch01-en.webp",
+    "w": 1336,
+    "h": 2427
+   }
+  }
+ },
+ "l02-ch02": {
+  "label": "Ch2 · 战略部署目标",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch02-bi.webp",
+    "w": 1393,
+    "h": 3092
+   },
+   "zh": {
+    "file": "l02-ch02-zh.webp",
+    "w": 1125,
+    "h": 1912
+   },
+   "en": {
+    "file": "l02-ch02-en.webp",
+    "w": 1522,
+    "h": 2574
+   }
+  }
+ },
+ "l02-ch03": {
+  "label": "Ch3 · 改进系统的基础设施要素",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch03-bi.webp",
+    "w": 1388,
+    "h": 3052
+   },
+   "zh": {
+    "file": "l02-ch03-zh.webp",
+    "w": 1183,
+    "h": 1890
+   },
+   "en": {
+    "file": "l02-ch03-en.webp",
+    "w": 1451,
+    "h": 2519
+   }
+  }
+ },
+ "l02-ch04": {
+  "label": "Ch4 · 改进方法论",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch04-bi.webp",
+    "w": 1345,
+    "h": 3101
+   },
+   "zh": {
+    "file": "l02-ch04-zh.webp",
+    "w": 1048,
+    "h": 1967
+   },
+   "en": {
+    "file": "l02-ch04-en.webp",
+    "w": 1466,
+    "h": 2505
+   }
+  }
+ },
+ "l02-ch05": {
+  "label": "Ch5 · 改进机会与项目选择",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch05-bi.webp",
+    "w": 1322,
+    "h": 2320
+   },
+   "zh": {
+    "file": "l02-ch05-zh.webp",
+    "w": 1089,
+    "h": 1499
+   },
+   "en": {
+    "file": "l02-ch05-en.webp",
+    "w": 1442,
+    "h": 1921
+   }
+  }
+ },
+ "l02-ch06": {
+  "label": "Ch6 · 风险与管道管理",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch06-bi.webp",
+    "w": 1363,
+    "h": 2278
+   },
+   "zh": {
+    "file": "l02-ch06-zh.webp",
+    "w": 1098,
+    "h": 1488
+   },
+   "en": {
+    "file": "l02-ch06-en.webp",
+    "w": 1485,
+    "h": 1827
+   }
+  }
+ },
+ "l02-ch07": {
+  "label": "Ch7 · 组织文化与设计",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch07-bi.webp",
+    "w": 1400,
+    "h": 1975
+   },
+   "zh": {
+    "file": "l02-ch07-zh.webp",
+    "w": 1080,
+    "h": 1267
+   },
+   "en": {
+    "file": "l02-ch07-en.webp",
+    "w": 1443,
+    "h": 1689
+   }
+  }
+ },
+ "l02-ch08": {
+  "label": "Ch8 · 高管领导角色",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch08-bi.webp",
+    "w": 1310,
+    "h": 1172
+   },
+   "zh": {
+    "file": "l02-ch08-zh.webp",
+    "w": 1047,
+    "h": 733
+   },
+   "en": {
+    "file": "l02-ch08-en.webp",
+    "w": 1425,
+    "h": 970
+   }
+  }
+ },
+ "l02-ch09": {
+  "label": "Ch9 · 组织挑战",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch09-bi.webp",
+    "w": 1341,
+    "h": 1873
+   },
+   "zh": {
+    "file": "l02-ch09-zh.webp",
+    "w": 1025,
+    "h": 1245
+   },
+   "en": {
+    "file": "l02-ch09-en.webp",
+    "w": 1460,
+    "h": 1579
+   }
+  }
+ },
+ "l02-ch10": {
+  "label": "Ch10 · 变革管理框架",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch10-bi.webp",
+    "w": 1417,
+    "h": 2354
+   },
+   "zh": {
+    "file": "l02-ch10-zh.webp",
+    "w": 1099,
+    "h": 1488
+   },
+   "en": {
+    "file": "l02-ch10-en.webp",
+    "w": 1409,
+    "h": 1962
+   }
+  }
+ },
+ "l02-ch11": {
+  "label": "Ch11 · 组织反馈",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch11-bi.webp",
+    "w": 1286,
+    "h": 1446
+   },
+   "zh": {
+    "file": "l02-ch11-zh.webp",
+    "w": 1051,
+    "h": 926
+   },
+   "en": {
+    "file": "l02-ch11-en.webp",
+    "w": 1391,
+    "h": 1226
+   }
+  }
+ },
+ "l02-ch12": {
+  "label": "Ch12 · 组织绩效指标",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch12-bi.webp",
+    "w": 1418,
+    "h": 2263
+   },
+   "zh": {
+    "file": "l02-ch12-zh.webp",
+    "w": 1139,
+    "h": 1474
+   },
+   "en": {
+    "file": "l02-ch12-en.webp",
+    "w": 1462,
+    "h": 1844
+   }
+  }
+ },
+ "l02-ch13": {
+  "label": "Ch13 · 项目管理原则与生命周期",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch13-bi.webp",
+    "w": 1509,
+    "h": 2709
+   },
+   "zh": {
+    "file": "l02-ch13-zh.webp",
+    "w": 1221,
+    "h": 1703
+   },
+   "en": {
+    "file": "l02-ch13-en.webp",
+    "w": 1586,
+    "h": 2158
+   }
+  }
+ },
+ "l02-ch14": {
+  "label": "Ch14 · 项目组合基础设施与管理",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch14-bi.webp",
+    "w": 1371,
+    "h": 1473
+   },
+   "zh": {
+    "file": "l02-ch14-zh.webp",
+    "w": 1206,
+    "h": 973
+   },
+   "en": {
+    "file": "l02-ch14-en.webp",
+    "w": 1469,
+    "h": 1226
+   }
+  }
+ },
+ "l02-ch15": {
+  "label": "Ch15 · 项目组合财务工具",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch15-bi.webp",
+    "w": 1357,
+    "h": 1603
+   },
+   "zh": {
+    "file": "l02-ch15-zh.webp",
+    "w": 1139,
+    "h": 1058
+   },
+   "en": {
+    "file": "l02-ch15-en.webp",
+    "w": 1412,
+    "h": 1309
+   }
+  }
+ },
+ "l02-ch16": {
+  "label": "Ch16 · 培训需求分析",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch16-bi.webp",
+    "w": 1228,
+    "h": 1705
+   },
+   "zh": {
+    "file": "l02-ch16-zh.webp",
+    "w": 1098,
+    "h": 1113
+   },
+   "en": {
+    "file": "l02-ch16-en.webp",
+    "w": 1327,
+    "h": 1436
+   }
+  }
+ },
+ "l02-ch17": {
+  "label": "Ch17 · 培训计划",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch17-bi.webp",
+    "w": 1196,
+    "h": 1181
+   },
+   "zh": {
+    "file": "l02-ch17-zh.webp",
+    "w": 1074,
+    "h": 783
+   },
+   "en": {
+    "file": "l02-ch17-en.webp",
+    "w": 1291,
+    "h": 967
+   }
+  }
+ },
+ "l02-ch18": {
+  "label": "Ch18 · 培训材料与课程开发",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch18-bi.webp",
+    "w": 1296,
+    "h": 1114
+   },
+   "zh": {
+    "file": "l02-ch18-zh.webp",
+    "w": 1163,
+    "h": 689
+   },
+   "en": {
+    "file": "l02-ch18-en.webp",
+    "w": 1277,
+    "h": 945
+   }
+  }
+ },
+ "l02-ch19": {
+  "label": "Ch19 · 培训有效性",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch19-bi.webp",
+    "w": 1190,
+    "h": 1068
+   },
+   "zh": {
+    "file": "l02-ch19-zh.webp",
+    "w": 987,
+    "h": 692
+   },
+   "en": {
+    "file": "l02-ch19-en.webp",
+    "w": 1291,
+    "h": 896
+   }
+  }
+ },
+ "l02-ch20": {
+  "label": "Ch20 · 辅导高管与冠军",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch20-bi.webp",
+    "w": 1384,
+    "h": 1760
+   },
+   "zh": {
+    "file": "l02-ch20-zh.webp",
+    "w": 1094,
+    "h": 1151
+   },
+   "en": {
+    "file": "l02-ch20-en.webp",
+    "w": 1380,
+    "h": 1458
+   }
+  }
+ },
+ "l02-ch21": {
+  "label": "Ch21 · 辅导团队与个人",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch21-bi.webp",
+    "w": 1333,
+    "h": 1855
+   },
+   "zh": {
+    "file": "l02-ch21-zh.webp",
+    "w": 1112,
+    "h": 1209
+   },
+   "en": {
+    "file": "l02-ch21-en.webp",
+    "w": 1450,
+    "h": 1546
+   }
+  }
+ },
+ "l02-ch22": {
+  "label": "Ch22 · MSA、过程能力与控制",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch22-bi.webp",
+    "w": 1354,
+    "h": 1633
+   },
+   "zh": {
+    "file": "l02-ch22-zh.webp",
+    "w": 1193,
+    "h": 1047
+   },
+   "en": {
+    "file": "l02-ch22-en.webp",
+    "w": 1386,
+    "h": 1328
+   }
+  }
+ },
+ "l02-ch23": {
+  "label": "Ch23 · 变量关系的测量与建模",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch23-bi.webp",
+    "w": 1356,
+    "h": 1582
+   },
+   "zh": {
+    "file": "l02-ch23-zh.webp",
+    "w": 1150,
+    "h": 1080
+   },
+   "en": {
+    "file": "l02-ch23-en.webp",
+    "w": 1318,
+    "h": 1270
+   }
+  }
+ },
+ "l02-ch24": {
+  "label": "Ch24 · 试验设计 (DOE)",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch24-bi.webp",
+    "w": 1280,
+    "h": 1322
+   },
+   "zh": {
+    "file": "l02-ch24-zh.webp",
+    "w": 1065,
+    "h": 920
+   },
+   "en": {
+    "file": "l02-ch24-en.webp",
+    "w": 1401,
+    "h": 1077
+   }
+  }
+ },
+ "l02-ch25": {
+  "label": "Ch25 · 数据管理与分析",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch25-bi.webp",
+    "w": 1304,
+    "h": 613
+   },
+   "zh": {
+    "file": "l02-ch25-zh.webp",
+    "w": 1065,
+    "h": 430
+   },
+   "en": {
+    "file": "l02-ch25-en.webp",
+    "w": 1419,
+    "h": 513
+   }
+  }
+ },
+ "l02-ch26": {
+  "label": "Ch26 · 六西格玛设计 (DFSS)",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch26-bi.webp",
+    "w": 1271,
+    "h": 1038
+   },
+   "zh": {
+    "file": "l02-ch26-zh.webp",
+    "w": 1147,
+    "h": 708
+   },
+   "en": {
+    "file": "l02-ch26-en.webp",
+    "w": 1384,
+    "h": 813
+   }
+  }
+ },
+ "l02-ch27": {
+  "label": "Ch27 · 案例与范文",
+  "book": "L02",
+  "modes": {
+   "bi": {
+    "file": "l02-ch27-bi.webp",
+    "w": 1186,
+    "h": 1534
+   },
+   "zh": {
+    "file": "l02-ch27-zh.webp",
+    "w": 1040,
+    "h": 959
+   },
+   "en": {
+    "file": "l02-ch27-en.webp",
+    "w": 1279,
+    "h": 1260
+   }
+  }
+ },
+ "l01-ch01": {
+  "label": "L01 第1章 · 战略计划部署 — BOK I.A (p2–17)",
+  "book": "L01",
+  "modes": {
+   "bi": {
+    "file": "l01-ch01-bi.webp",
+    "w": 1615,
+    "h": 4754
+   },
+   "zh": {
+    "file": "l01-ch01-zh.webp",
+    "w": 1534,
+    "h": 3006
+   },
+   "en": {
+    "file": "l01-ch01-en.webp",
+    "w": 1650,
+    "h": 3834
+   }
+  }
+ },
+ "l01-ch02": {
+  "label": "L01 第2章 · 战略计划对齐 — BOK I.B (p18–27)",
+  "book": "L01",
+  "modes": {
+   "bi": {
+    "file": "l01-ch02-bi.webp",
+    "w": 1571,
+    "h": 3831
+   },
+   "zh": {
+    "file": "l01-ch02-zh.webp",
+    "w": 1372,
+    "h": 2504
+   },
+   "en": {
+    "file": "l01-ch02-en.webp",
+    "w": 1632,
+    "h": 3117
+   }
+  }
+ },
+ "l01-ch03": {
+  "label": "L01 第3章 · 六西格玛体系部署 — BOK I.C (p28–53)",
+  "book": "L01",
+  "modes": {
+   "bi": {
+    "file": "l01-ch03-bi.webp",
+    "w": 1567,
+    "h": 6005
+   },
+   "zh": {
+    "file": "l01-ch03-zh.webp",
+    "w": 1425,
+    "h": 3835
+   },
+   "en": {
+    "file": "l01-ch03-en.webp",
+    "w": 1567,
+    "h": 4710
+   }
+  }
+ },
+ "l01-ch05": {
+  "label": "L01 第5章 · 改进机会 — BOK I.E (p71–87)",
+  "book": "L01",
+  "modes": {
+   "bi": {
+    "file": "l01-ch05-bi.webp",
+    "w": 1602,
+    "h": 4876
+   },
+   "zh": {
+    "file": "l01-ch05-zh.webp",
+    "w": 1519,
+    "h": 3149
+   },
+   "en": {
+    "file": "l01-ch05-en.webp",
+    "w": 1612,
+    "h": 3900
+   }
+  }
+ },
+ "l01-ch06": {
+  "label": "L01 第6章 · 项目与管道的风险分析 — BOK I.F (p88–99)",
+  "book": "L01",
+  "modes": {
+   "bi": {
+    "file": "l01-ch06-bi.webp",
+    "w": 1560,
+    "h": 3376
+   },
+   "zh": {
+    "file": "l01-ch06-zh.webp",
+    "w": 1395,
+    "h": 2149
+   },
+   "en": {
+    "file": "l01-ch06-en.webp",
+    "w": 1634,
+    "h": 2643
+   }
+  }
+ },
+ "l01-ch09": {
+  "label": "L01 第9章 · 组织财务与经营绩效指标 — BOK I.I (p126–147)",
+  "book": "L01",
+  "modes": {
+   "bi": {
+    "file": "l01-ch09-bi.webp",
+    "w": 1597,
+    "h": 6500
+   },
+   "zh": {
+    "file": "l01-ch09-zh.webp",
+    "w": 1501,
+    "h": 4058
+   },
+   "en": {
+    "file": "l01-ch09-en.webp",
+    "w": 1638,
+    "h": 5151
+   }
+  }
+ },
+ "l01-ch13": {
+  "label": "L01 第13章 · 项目执行 — BOK III.A (p196–201)",
+  "book": "L01",
+  "modes": {
+   "bi": {
+    "file": "l01-ch13-bi.webp",
+    "w": 1619,
+    "h": 1919
+   },
+   "zh": {
+    "file": "l01-ch13-zh.webp",
+    "w": 1439,
+    "h": 1232
+   },
+   "en": {
+    "file": "l01-ch13-en.webp",
+    "w": 1633,
+    "h": 1491
+   }
+  }
+ },
+ "l01-ch16": {
+  "label": "L01 第16章 · 项目财务工具 — BOK III.D (p225–235)",
+  "book": "L01",
+  "modes": {
+   "bi": {
+    "file": "l01-ch16-bi.webp",
+    "w": 1578,
+    "h": 3283
+   },
+   "zh": {
+    "file": "l01-ch16-zh.webp",
+    "w": 1415,
+    "h": 2160
+   },
+   "en": {
+    "file": "l01-ch16-en.webp",
+    "w": 1584,
+    "h": 2704
+   }
+  }
+ }
+}

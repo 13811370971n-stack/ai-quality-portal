@@ -5,8 +5,11 @@ import type { MapEntry, MapsData, TreeNode } from './types';
 import { Chip, ErrorBox, Loading, SearchInput, SectionTitle, useJson } from './shared';
 
 type Props = { requestedId?: string | null; onPractice?: (ch: string) => void };
+type LangMode = 'bi' | 'zh' | 'en';
+type ImgIndex = Record<string, { label: string; book: string; modes: Partial<Record<LangMode, { file: string; w: number; h: number }>> }>;
 
 const norm = (s: string) => s.replace(/\s|·|\(|\)|（|）/g, '').toLowerCase();
+const LANG_LABEL: Record<LangMode, string> = { bi: '中英双语', zh: '中文', en: 'English' };
 
 function countHits(node: TreeNode, q: string): number {
   let n = node.t.toLowerCase().includes(q) ? 1 : 0;
@@ -106,12 +109,15 @@ function TreeView({
 
 export default function MbbMaps({ requestedId, onPractice }: Props) {
   const { data, error, loading } = useJson<MapsData>('/mbb/maps-all.json');
+  const { data: imgIndex } = useJson<ImgIndex>('/mbb/img-index.json');
   const [book, setBook] = useState<'ALL' | 'L02' | 'L01'>('ALL');
   const [series, setSeries] = useState<'ALL' | 'macro' | 'section' | 'chapter'>('ALL');
-  const [lang, setLang] = useState<'zh' | 'en'>('zh');
+  const [lang, setLang] = useState<LangMode>('bi');
+  const [view, setView] = useState<'image' | 'text'>('image');
   const [q, setQ] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const [lightbox, setLightbox] = useState(false);
 
   const maps = useMemo(() => data?.maps || [], [data]);
 
@@ -121,12 +127,11 @@ export default function MbbMaps({ requestedId, onPractice }: Props) {
       if (book !== 'ALL' && e.book !== book) return false;
       if (series !== 'ALL' && e.series !== series) return false;
       if (!term) return true;
-      const tree = e[lang]?.tree || e.zh?.tree || e.en?.tree;
+      const tree = e.zh?.tree || e.en?.tree;
       return !!tree && countHits(tree, term) > 0;
     });
-  }, [maps, book, series, q, lang]);
+  }, [maps, book, series, q]);
 
-  // 选中项：外部请求优先，其次保留当前，否则取列表第一个
   useEffect(() => {
     if (!filtered.length) { setSelected(null); return; }
     if (requestedId && filtered.some((e) => e.id === requestedId)) {
@@ -137,16 +142,33 @@ export default function MbbMaps({ requestedId, onPractice }: Props) {
   }, [filtered, requestedId]);
 
   const entry = maps.find((e) => e.id === selected) || null;
-  const viewLang: 'zh' | 'en' = entry && !entry[lang] ? (entry.zh ? 'zh' : 'en') : lang;
-  const langData = entry ? entry[viewLang] : null;
+  const textLang: 'zh' | 'en' = lang === 'en' ? 'en' : 'zh';
+  const textData = entry ? (entry[textLang] || entry.zh || entry.en) : null;
+
+  // 图片模式回退：双语 → 中文 → 英文
+  const imgInfo = useMemo(() => {
+    if (!entry || !imgIndex) return null;
+    const modes = imgIndex[entry.id]?.modes;
+    if (!modes) return null;
+    const order: LangMode[] = [lang, 'bi', 'zh', 'en'];
+    for (const m of order) if (modes[m]) return { mode: m, ...modes[m]! };
+    return null;
+  }, [entry, imgIndex, lang]);
 
   useEffect(() => {
-    if (!langData) { setExpanded(new Set()); return; }
+    if (!textData) { setExpanded(new Set()); return; }
     const term = norm(q.trim());
-    const set = term ? new Set<string>() : initialExpanded(langData.tree);
-    if (term) expandHits(langData.tree, '0', term, set);
+    const set = term ? new Set<string>() : initialExpanded(textData.tree);
+    if (term) expandHits(textData.tree, '0', term, set);
     setExpanded(set);
-  }, [entry?.id, viewLang, q]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [entry?.id, textLang, q]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setLightbox(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
 
   if (loading) return <Loading />;
   if (error || !data) return <ErrorBox msg={error || '无数据'} />;
@@ -158,9 +180,10 @@ export default function MbbMaps({ requestedId, onPractice }: Props) {
   });
 
   const locate = (branch: string) => {
-    if (!langData) return;
-    const path = findPath(langData.tree, branch, '0');
+    if (!textData) return;
+    const path = findPath(textData.tree, branch, '0');
     if (!path) return;
+    setView('text');
     setExpanded((prev) => {
       const next = new Set(prev);
       let p = path;
@@ -184,11 +207,11 @@ export default function MbbMaps({ requestedId, onPractice }: Props) {
     <div>
       <SectionTitle
         title="思维导图馆"
-        sub={`三层导图体系：宏观全景 ${counts.macro} 张 · 分节 S1–S7 ${counts.section} 张 · 单章 ${counts.chapter} 张；共 ${data.meta.files} 个 xmind 文件、${data.meta.nodes} 个节点，中英一一对应。`}
+        sub={`三层导图体系：宏观 ${counts.macro} 张 · 分节 S1–S7 ${counts.section} 张 · 单章 ${counts.chapter} 张；共 ${data.meta.files} 个 xmind 文件、${data.meta.nodes} 个节点。图片版支持中英双语（英文在上、中文在下）/ 中文 / English 切换。`}
         right={
-          <div className="flex items-center gap-2">
-            {(['zh', 'en'] as const).map((l) => (
-              <Chip key={l} active={lang === l} onClick={() => setLang(l)}>{l === 'zh' ? '中文' : 'English'}</Chip>
+          <div className="flex flex-wrap items-center gap-2">
+            {(['bi', 'zh', 'en'] as const).map((l) => (
+              <Chip key={l} active={lang === l} onClick={() => setLang(l)}>{LANG_LABEL[l]}</Chip>
             ))}
           </div>
         }
@@ -213,7 +236,6 @@ export default function MbbMaps({ requestedId, onPractice }: Props) {
           <div className="text-xs text-mckinsey-muted mt-3 mb-2">共 {filtered.length} 张导图</div>
           <div className="max-h-[68vh] overflow-y-auto space-y-2 pr-1">
             {filtered.map((e) => {
-              const d = e[viewLang] || e.zh || e.en;
               const active = e.id === selected;
               return (
                 <button
@@ -241,9 +263,9 @@ export default function MbbMaps({ requestedId, onPractice }: Props) {
           </div>
         </div>
 
-        {/* 右：导图详情 */}
+        {/* 右：导图详情（默认图片） */}
         <div className="bg-white rounded-xl border border-mckinsey-border p-5 min-w-0">
-          {!entry || !langData ? (
+          {!entry ? (
             <div className="py-20 text-center text-sm text-mckinsey-muted">选择左侧导图查看</div>
           ) : (
             <>
@@ -251,30 +273,32 @@ export default function MbbMaps({ requestedId, onPractice }: Props) {
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1.5">
                     <span className="text-xs font-mono px-2 py-0.5 rounded bg-mckinsey-navy text-white">{entry.id}</span>
-                    <span className="text-xs text-mckinsey-muted">{viewLang === 'zh' ? '中文版' : 'English'}</span>
-                    {viewLang !== lang && <span className="text-xs text-amber-600">该图无{lang === 'zh' ? '中文' : '英文'}版，已自动切换</span>}
+                    <span className="text-xs text-mckinsey-muted">
+                      {view === 'image' ? `图片版 · ${LANG_LABEL[imgInfo?.mode || lang]}` : `文本大纲 · ${textLang === 'zh' ? '中文' : 'English'}`}
+                    </span>
+                    {imgInfo && imgInfo.mode !== lang && view === 'image' &&
+                      <span className="text-xs text-amber-600">暂无{LANG_LABEL[lang]}图片，已自动切换</span>}
                   </div>
-                  <h3 className="text-lg font-semibold text-mckinsey-navy leading-snug">{langData.root}</h3>
+                  <h3 className="text-lg font-semibold text-mckinsey-navy leading-snug">{entry.label}</h3>
                   <div className="text-xs text-mckinsey-muted mt-1">
-                    {langData.nodes} 节点 · {langData.leaves} 个要点 · {entry.book === 'L02' ? 'L02 备考书' : 'L01 官方手册'}
+                    {entry.nodes} 节点 · {entry.leaves} 个要点 · {entry.book === 'L02' ? 'L02 备考书' : 'L01 官方手册'}
                   </div>
                 </div>
-                <div className="flex gap-2">
-                  <button onClick={() => setExpanded(new Set())} className="text-xs px-3 py-1.5 rounded-lg border border-mckinsey-border text-mckinsey-muted hover:border-mckinsey-teal">全部折叠</button>
-                  <button onClick={() => {
-                    const set = new Set<string>();
-                    const walk = (n: TreeNode, p: string) => {
-                      if (n.c?.length) { set.add(p); n.c.forEach((c, i) => walk(c, `${p}-${i}`)); }
-                    };
-                    walk(langData.tree, '0');
-                    setExpanded(set);
-                  }} className="text-xs px-3 py-1.5 rounded-lg border border-mckinsey-border text-mckinsey-muted hover:border-mckinsey-teal">全部展开</button>
+                <div className="flex flex-wrap gap-2">
+                  <Chip active={view === 'image'} onClick={() => setView('image')}>图片视图</Chip>
+                  <Chip active={view === 'text'} onClick={() => setView('text')}>文本大纲</Chip>
+                  {imgInfo && (
+                    <a href={`/mbb/img/${imgInfo.file}`} download={imgInfo.file}
+                       className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-teal text-white hover:bg-mckinsey-teal/90">下载图片</a>
+                  )}
                   {onPractice && entry.book === 'L02' && entry.series === 'chapter' && entry.num >= 1 && entry.num <= 26 && (
                     <button onClick={() => onPractice(`Ch${entry.num}`)}
                       className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-navy text-white hover:bg-mckinsey-navy/90">练本章题 →</button>
                   )}
-                  <a href={`/mbb/maps/${langData.file}`} download={langData.src}
-                     className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-teal text-white hover:bg-mckinsey-teal/90">下载 .xmind</a>
+                  {(entry.zh || entry.en) && (
+                    <a href={`/mbb/maps/${(entry.zh || entry.en)!.file}`} download={(entry.zh || entry.en)!.src}
+                       className="text-xs px-3 py-1.5 rounded-lg border border-mckinsey-border text-mckinsey-muted hover:border-mckinsey-teal">下载 .xmind</a>
+                  )}
                 </div>
               </div>
 
@@ -302,18 +326,64 @@ export default function MbbMaps({ requestedId, onPractice }: Props) {
                 </div>
               )}
 
-              <div className="py-4 max-h-[62vh] overflow-y-auto pr-1">
-                <TreeView tree={langData.tree} q={norm(q.trim())} expanded={expanded} toggle={toggle} />
-              </div>
+              {view === 'image' ? (
+                <div className="py-4">
+                  {imgInfo ? (
+                    <>
+                      <div className="text-xs text-mckinsey-muted mb-2">点击图片可放大查看 · 原图 {imgInfo.w} × {imgInfo.h} px</div>
+                      <button type="button" onClick={() => setLightbox(true)} className="block w-full text-left" title="点击放大">
+                        <img src={`/mbb/img/${imgInfo.file}`} alt={`${entry.label} · ${LANG_LABEL[imgInfo.mode]}`}
+                             className="w-full h-auto rounded-lg border border-mckinsey-border bg-white" />
+                      </button>
+                    </>
+                  ) : (
+                    <div className="py-16 text-center text-sm text-mckinsey-muted">该导图尚未生成图片，请切换到「文本大纲」查看</div>
+                  )}
+                </div>
+              ) : (
+                <div className="py-4 max-h-[62vh] overflow-y-auto pr-1">
+                  {textData ? (
+                    <>
+                      <div className="flex gap-2 mb-3">
+                        <button onClick={() => setExpanded(new Set())} className="text-xs px-3 py-1.5 rounded-lg border border-mckinsey-border text-mckinsey-muted hover:border-mckinsey-teal">全部折叠</button>
+                        <button onClick={() => {
+                          const set = new Set<string>();
+                          const walk = (n: TreeNode, p: string) => {
+                            if (n.c?.length) { set.add(p); n.c.forEach((c, i) => walk(c, `${p}-${i}`)); }
+                          };
+                          walk(textData.tree, '0');
+                          setExpanded(set);
+                        }} className="text-xs px-3 py-1.5 rounded-lg border border-mckinsey-border text-mckinsey-muted hover:border-mckinsey-teal">全部展开</button>
+                      </div>
+                      <TreeView tree={textData.tree} q={norm(q.trim())} expanded={expanded} toggle={toggle} />
+                    </>
+                  ) : <div className="py-10 text-center text-sm text-mckinsey-muted">无文本大纲</div>}
+                </div>
+              )}
             </>
           )}
         </div>
       </div>
 
       <p className="text-xs text-mckinsey-muted mt-5 leading-relaxed">
-        中英导图按同一骨架制作：中文版保留关键英文缩写，英文版保留官方术语；点击考点标签可定位到对应分支。
-        文件均可下载后用 XMind 打开。导图由读书助手依据教材结构与 BOK 整理，非教材原文复制。
+        导图图片由读书助手依据教材结构与 BOK 整理，中英双语版按同一骨架制作（英文在上、中文在下），可在「中英双语 / 中文 / English」间切换，也可下载高清图片或 .xmind 源文件。
       </p>
+
+      {lightbox && imgInfo && entry && (
+        <div className="fixed inset-0 z-50 bg-mckinsey-navy/80 overflow-auto p-4 md:p-8" onClick={() => setLightbox(false)}>
+          <div className="max-w-5xl mx-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-sm text-white">{entry.label} · {LANG_LABEL[imgInfo.mode]}（点击空白处或按 Esc 关闭）</span>
+              <div className="flex gap-2">
+                <a href={`/mbb/img/${imgInfo.file}`} download={imgInfo.file}
+                   className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-teal text-white">下载图片</a>
+                <button onClick={() => setLightbox(false)} className="text-xs px-3 py-1.5 rounded-lg bg-white/20 text-white hover:bg-white/30">关闭</button>
+              </div>
+            </div>
+            <img src={`/mbb/img/${imgInfo.file}`} alt={entry.label} className="w-full h-auto rounded-lg bg-white" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }
