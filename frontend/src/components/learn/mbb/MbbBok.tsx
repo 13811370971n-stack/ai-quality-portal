@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import type { BokData, ChecklistData } from './types';
-import { Chip, ErrorBox, Loading, SearchInput, SectionTitle, useJson } from './shared';
+import { Chip, ErrorBox, Loading, PracticeLink, SearchInput, SectionTitle, useJson } from './shared';
 import { mapIdFromName } from './shared';
 
 type Sub = 'all' | 'ce' | 'pb';
@@ -88,9 +88,9 @@ export default function MbbBok({ onOpenMap }: { onOpenMap: (id: string) => void 
         </div>
       ) : (
         <div className="bg-white rounded-xl border border-mckinsey-border overflow-x-auto">
-          <table className="w-full min-w-[980px] text-sm">
+          <table className="w-full min-w-[1100px] text-sm">
             <thead className="bg-mckinsey-light text-xs text-mckinsey-muted">
-              <tr>{['BOK', '层级', '条目', 'L01 页', 'L02 导图', '优先级', '周次'].map((h) => <th key={h} className="text-left px-3 py-2.5 font-medium">{h}</th>)}</tr>
+              <tr>{['BOK', '层级', '条目', 'L01 页', 'L02 导图', '优先级', '周次', '章节练习'].map((h) => <th key={h} className="text-left px-3 py-2.5 font-medium">{h}</th>)}</tr>
             </thead>
             <tbody>
               {rows.map((r: any) => {
@@ -117,6 +117,12 @@ export default function MbbBok({ onOpenMap }: { onOpenMap: (id: string) => void 
                     </td>
                     <td className="px-3 py-2.5 text-xs text-mckinsey-muted">{r.pri || '—'}</td>
                     <td className="px-3 py-2.5 font-mono text-xs text-mckinsey-muted">{r.week || '—'}</td>
+                    <td className="px-3 py-2.5 text-xs whitespace-nowrap">
+                      {/^Ch(\d+)$/i.test(r.l02ch || '') && +r.l02ch.slice(2) <= 26 && (
+                        <PracticeLink ch={r.l02ch} label="练本章题 →"
+                          className="text-mckinsey-navy hover:underline font-medium" />
+                      )}
+                    </td>
                   </tr>
                 );
               })}
@@ -127,7 +133,7 @@ export default function MbbBok({ onOpenMap }: { onOpenMap: (id: string) => void 
       )}
       <p className="text-xs text-mckinsey-muted mt-4 leading-relaxed">
         共 {b.data.total} 条 BOK；Create 14 条 + Evaluate 15 条 = 29 条（35%）直接对应情景评估的命题层级。
-        点击 L02 导图列可跳到导图馆对应章节。
+        点击 L02 导图列可跳到导图馆对应章节；点击「练本章题」直接打开该章原序练习，无需二次设置。
       </p>
     </div>
   );

@@ -8,6 +8,7 @@ import MbbBok from '@/components/learn/mbb/MbbBok';
 import MbbPlan from '@/components/learn/mbb/MbbPlan';
 import MbbEssays from '@/components/learn/mbb/MbbEssays';
 import MbbMe from '@/components/learn/mbb/MbbMe';
+import ChapterQuickStart from '@/components/learn/mbb/ChapterQuickStart';
 
 type Tab = 'overview' | 'maps' | 'mapping' | 'index' | 'bok' | 'plan' | 'essays' | 'me';
 
@@ -30,7 +31,7 @@ const HERO = [
   { label: 'BOK 对照', value: '84 条', sub: 'Create/Evaluate 29 条' },
   { label: '范文 / 案例', value: '4 + 1', sub: 'PB-1~4 + Supreme Motors' },
   { label: '开卷索引', value: '62 术语', sub: '12 公式 · L01 独有清单' },
-  { label: '做题入口', value: '/bank/', sub: '点击导航「题库」' },
+  { label: '一键开练', value: 'go=1', sub: '导图 / BOK / 索引直达答题' },
 ];
 
 const FEATURES: { tab: Tab; icon: string; title: string; desc: string; stat: string }[] = [
@@ -55,9 +56,6 @@ export default function MbbOverviewPage() {
   }, [router.query.map]);
 
   const openMap = (id: string) => { setMapId(id); setTab('maps'); };
-  const practiceChapter = (ch: string) => {
-    window.open(`/bank/?bank=MBB&book=L02&ch=${encodeURIComponent(ch)}`, '_blank', 'noopener,noreferrer');
-  };
 
   return (
     <>
@@ -117,6 +115,7 @@ export default function MbbOverviewPage() {
         <div className="max-w-7xl mx-auto px-6 py-8">
           {tab === 'overview' && (
             <div>
+              <div className="mb-6"><ChapterQuickStart /></div>
               <div className="bg-white rounded-xl border border-mckinsey-border p-6 mb-6">
                 <h2 className="text-xl font-semibold text-mckinsey-navy mb-2">读书助手的全部成果，一页进入</h2>
                 <p className="text-sm text-mckinsey-muted leading-relaxed mb-5">
@@ -167,9 +166,9 @@ export default function MbbOverviewPage() {
             </div>
           )}
 
-          {tab === 'maps' && <MbbMaps requestedId={mapId} onPractice={practiceChapter} />}
+          {tab === 'maps' && <MbbMaps requestedId={mapId} />}
           {tab === 'mapping' && <MbbMapping />}
-          {tab === 'index' && <MbbIndex onOpenMap={openMap} onPractice={practiceChapter} />}
+          {tab === 'index' && <MbbIndex onOpenMap={openMap} />}
           {tab === 'bok' && <MbbBok onOpenMap={openMap} />}
           {tab === 'plan' && <MbbPlan />}
           {tab === 'essays' && <MbbEssays />}

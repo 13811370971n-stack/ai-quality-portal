@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { MbbState, PlanData, QIndex, QIndexRow } from './types';
 import { ErrorBox, Loading, MiniStat, SectionTitle, useJson } from './shared';
+import ChapterQuickStart from './ChapterQuickStart';
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const pct = (n: number, d: number) => (d ? Math.round(n / d * 100) : 0);
@@ -184,6 +185,8 @@ export default function MbbMe() {
           {token ? '打开题库' : '前往门户登录'}
         </a>
       </div>
+
+      <div className="mb-5"><ChapterQuickStart /></div>
 
       {!s || !st ? (
         <div className="bg-white rounded-xl border border-mckinsey-border p-16 text-center">

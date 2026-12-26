@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import type { MapEntry, MapsData, TreeNode } from './types';
-import { Chip, ErrorBox, Loading, SearchInput, SectionTitle, useJson } from './shared';
+import { bankPaperHref, Chip, ErrorBox, Loading, PracticeLink, SearchInput, SectionTitle, useJson } from './shared';
 
-type Props = { requestedId?: string | null; onPractice?: (ch: string) => void };
+type Props = { requestedId?: string | null };
 type LangMode = 'bi' | 'zh' | 'en';
 type ImgIndex = Record<string, { label: string; book: string; modes: Partial<Record<LangMode, { file: string; w: number; h: number }>> }>;
 
@@ -107,7 +107,7 @@ function TreeView({
   );
 }
 
-export default function MbbMaps({ requestedId, onPractice }: Props) {
+export default function MbbMaps({ requestedId }: Props) {
   const { data, error, loading } = useJson<MapsData>('/mbb/maps-all.json');
   const { data: imgIndex } = useJson<ImgIndex>('/mbb/img-index.json');
   const [book, setBook] = useState<'ALL' | 'L02' | 'L01'>('ALL');
@@ -291,9 +291,17 @@ export default function MbbMaps({ requestedId, onPractice }: Props) {
                     <a href={`/mbb/img/${imgInfo.file}`} download={imgInfo.file}
                        className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-teal text-white hover:bg-mckinsey-teal/90">下载图片</a>
                   )}
-                  {onPractice && entry.book === 'L02' && entry.series === 'chapter' && entry.num >= 1 && entry.num <= 26 && (
-                    <button onClick={() => onPractice(`Ch${entry.num}`)}
-                      className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-navy text-white hover:bg-mckinsey-navy/90">练本章题 →</button>
+                  {entry.book === 'L02' && entry.series === 'chapter' && entry.num >= 1 && entry.num <= 26 && (
+                    <PracticeLink ch={`Ch${entry.num}`}
+                      className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-navy text-white hover:bg-mckinsey-navy/90">练本章题 →</PracticeLink>
+                  )}
+                  {entry.book === 'L01' && (
+                    <>
+                      <a href={bankPaperHref('SIM')} target="_blank" rel="noopener noreferrer"
+                        className="text-xs px-3 py-1.5 rounded-lg bg-mckinsey-navy text-white hover:bg-mckinsey-navy/90">练 L01 模拟卷 →</a>
+                      <a href={bankPaperHref('PRA')} target="_blank" rel="noopener noreferrer"
+                        className="text-xs px-3 py-1.5 rounded-lg border border-mckinsey-navy/30 text-mckinsey-navy hover:bg-mckinsey-navy/5">练 L01 练习卷 →</a>
+                    </>
                   )}
                   {(entry.zh || entry.en) && (
                     <a href={`/mbb/maps/${(entry.zh || entry.en)!.file}`} download={(entry.zh || entry.en)!.src}

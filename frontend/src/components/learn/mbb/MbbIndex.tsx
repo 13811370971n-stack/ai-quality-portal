@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import type { IndexData } from './types';
-import { Chip, ErrorBox, Loading, SearchInput, SectionTitle, useJson } from './shared';
+import { Chip, ErrorBox, Loading, PracticeLink, SearchInput, SectionTitle, useJson } from './shared';
 
 type Sub = 'terms' | 'chapters' | 'formulas' | 'l01only' | 'bytype';
 
-export default function MbbIndex({ onOpenMap, onPractice }: { onOpenMap: (id: string) => void; onPractice?: (ch: string) => void }) {
+export default function MbbIndex({ onOpenMap }: { onOpenMap: (id: string) => void }) {
   const { data, error, loading } = useJson<IndexData>('/mbb/index.json');
   const [sub, setSub] = useState<Sub>('terms');
   const [q, setQ] = useState('');
@@ -84,9 +84,9 @@ export default function MbbIndex({ onOpenMap, onPractice }: { onOpenMap: (id: st
                       ) : <span className="text-xs text-mckinsey-muted">退回 L02 导图</span>}
                     </td>
                     <td className="px-4 py-2.5">
-                      {onPractice && r.l02ch !== 'Ch27' && (
-                        <button onClick={() => onPractice(r.l02ch)}
-                          className="text-xs px-2 py-1 rounded-full bg-mckinsey-navy/10 border border-mckinsey-navy/25 text-mckinsey-navy hover:bg-mckinsey-navy hover:text-white">练本章题 →</button>
+                      {r.l02ch !== 'Ch27' && (
+                        <PracticeLink ch={r.l02ch}
+                          className="text-xs px-2 py-1 rounded-full bg-mckinsey-navy/10 border border-mckinsey-navy/25 text-mckinsey-navy hover:bg-mckinsey-navy hover:text-white">练本章题 →</PracticeLink>
                       )}
                     </td>
                   </tr>

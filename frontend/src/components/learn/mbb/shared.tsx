@@ -86,6 +86,36 @@ export function SearchInput({ value, onChange, placeholder }: {
   );
 }
 
+/** 章节练习一键直达：go=1 让 /bank/ 直接进入答题界面，不再经过二次点击 */
+export function bankChapterHref(ch: string, book: 'L02' | 'CSSBB' = 'L02'): string {
+  const bank = book === 'L02' ? 'MBB' : 'CSSBB';
+  return `/bank/?bank=${bank}&book=${book}&ch=${encodeURIComponent(ch)}&go=1`;
+}
+
+/** L01 官方卷一键直达：SIM 模拟考试 / PRA 练习考试 */
+export function bankPaperHref(paper: 'SIM' | 'PRA'): string {
+  return `/bank/?bank=MBB&book=L01&ch=${paper}&go=1`;
+}
+
+/** 从 BOK 的 L02_Ch6_... 等字段提取章节号 */
+export function chapterOfL02Name(name: string): string | null {
+  const m = (name || '').match(/L02_Ch(\d+)/i);
+  if (!m) return null;
+  const n = Number(m[1]);
+  return n >= 1 && n <= 26 ? `Ch${n}` : null;
+}
+
+/** 统一的「练本章题」原生链接：移动端不被弹窗拦截，桌面端不丢当前页 */
+export function PracticeLink({ ch, book = 'L02', label = '练本章题 →', className, children }: {
+  ch: string; book?: 'L02' | 'CSSBB'; label?: string; className?: string; children?: React.ReactNode;
+}) {
+  return (
+    <a href={bankChapterHref(ch, book)} target="_blank" rel="noopener noreferrer" className={className}>
+      {children || label}
+    </a>
+  );
+}
+
 export function MiniStat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
     <div className="bg-white rounded-lg border border-mckinsey-border px-4 py-3">
