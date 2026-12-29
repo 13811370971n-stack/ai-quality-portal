@@ -234,6 +234,22 @@ orders, subscriptions, feedback
 
 ⚠ **手动在后台改角色为 vip 不会有到期时间**，且到期降级逻辑只在存在 subscription 记录时触发。给测试用户发限期权限要走下单流程。
 
+### VIP 专享：MBB 学习与题库（2026-12-29）
+
+| 内容 | 前端 | 服务端门禁 |
+|---|---|---|
+| `/learn/mbb` | Hero 公开；标签页与内容包在 `AuthGuard requiredRole="vip" fallback="upgrade"` | — |
+| `/mbb/*`（Next `public/mbb`，导图/BOK/计划 JSON 与图片） | — | nginx `auth_request`，失败直接 401/403 |
+| `/bank/`（题库子应用，含 `data/questions.js`） | — | nginx `auth_request`，失败 302 到 `/vip?next=原地址` |
+| `/bank/api/*` | — | nginx `auth_request`，失败直接 401/403 |
+
+- 判定接口 `GET /api/v1/auth/vip-check`：读 Bearer 或 HttpOnly cookie `aiqp_session`，**角色以数据库为准**并处理订阅到期降级（`services/membership.py`，规则同 `billing.my_subscription`）。返回 204 / 401 / 403。
+- cookie 在登录、注册、短信登录、`/auth/me` 时写入，`POST /auth/logout` 清除。它只给门禁用，API 鉴权仍只认 Bearer。
+- `/vip` 中转页：未登录 → 登录后回来；非 VIP → 升级（链到 `/pricing`）；VIP → 刷新 cookie 后跳回 next。30 秒内跳两次仍回来就停下，防死循环。
+- nginx 片段：`/etc/nginx/snippets/vip-gate.conf`（443 与 8080 都 include）、`mbb-bank.conf`；仓库副本在 `deploy/nginx-snippets/`。
+- 回归测试：`tests/test_vip_gate.py`（在服务器跑，临时注册测试用户并在结束时删除）。
+- 已知限制：题库 PWA 的 Service Worker 是网络优先，断网时仍会用旧缓存，降级用户离线可看到已缓存的题。
+
 ---
 
 ## 10. 环境变量（`backend/.env`，不入 git）

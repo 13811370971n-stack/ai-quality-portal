@@ -12,7 +12,7 @@ const PLANS = [
   },
   {
     id: 'pro', name: 'Pro 专业版', monthly: 99, annual: 999, popular: true,
-    features: ['无限质量案例', '无限数据分析', '深度根因验证', '完整8D + Word导出',
+    features: ['MBB 学习 + 题库', '无限质量案例', '无限数据分析', '深度根因验证', '完整8D + Word导出',
                '历史案例库', 'AI质量教练双模式', '优先AI响应', 'FMEA / DOE 全功能'],
     limitations: [],
   },

@@ -122,6 +122,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   function logout() {
+    // 清掉 VIP 门禁用的会话 cookie（HttpOnly，只能由服务端清）
+    fetch(`${API_BASE}/auth/logout`, { method: 'POST' }).catch(() => {});
     localStorage.removeItem('auth_token');
     setToken(null);
     setUser(null);

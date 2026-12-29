@@ -9,6 +9,7 @@ import MbbPlan from '@/components/learn/mbb/MbbPlan';
 import MbbEssays from '@/components/learn/mbb/MbbEssays';
 import MbbMe from '@/components/learn/mbb/MbbMe';
 import ChapterQuickStart from '@/components/learn/mbb/ChapterQuickStart';
+import AuthGuard from '@/components/auth/AuthGuard';
 
 type Tab = 'overview' | 'maps' | 'mapping' | 'index' | 'bok' | 'plan' | 'essays' | 'me';
 
@@ -69,6 +70,7 @@ export default function MbbOverviewPage() {
         <div className="bg-mckinsey-navy text-white">
           <div className="max-w-7xl mx-auto px-6 py-12">
             <div className="inline-block text-xs px-2.5 py-1 rounded-full border border-mckinsey-gold/50 text-mckinsey-gold mb-4">MBB · Certified Master Black Belt</div>
+            <span className="inline-block ml-2 text-xs px-2.5 py-1 rounded-full bg-mckinsey-gold text-mckinsey-navy font-semibold mb-4">VIP 专享</span>
             <h1 className="text-3xl md:text-4xl font-semibold mb-3">MBB 备考 · 双书精读与导图总览</h1>
             <p className="text-sm text-white/70 max-w-3xl leading-relaxed mb-8">
               把读书助手的全部成果搬上网站：L01 官方手册 × L02 备考书双线对读、
@@ -92,6 +94,8 @@ export default function MbbOverviewPage() {
           </div>
         </div>
 
+        {/* 导图、BOK、计划、范文、学习成果与题库仅对 VIP 开放；数据 /mbb/* 另由 nginx 门禁 */}
+        <AuthGuard requiredRole="vip" fallback="upgrade">
         {/* ---------- Tabs ---------- */}
         <div className="sticky top-16 z-30 bg-white/95 backdrop-blur border-b border-mckinsey-border">
           <div className="max-w-7xl mx-auto px-6">
@@ -174,6 +178,7 @@ export default function MbbOverviewPage() {
           {tab === 'essays' && <MbbEssays />}
           {tab === 'me' && <MbbMe />}
         </div>
+        </AuthGuard>
       </div>
     </>
   );

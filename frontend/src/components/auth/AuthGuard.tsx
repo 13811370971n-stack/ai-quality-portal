@@ -1,6 +1,7 @@
 'use client';
 import { useAuth } from '@/contexts/AuthContext';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -46,6 +47,8 @@ export default function AuthGuard({ children, requiredRole = 'user', fallback = 
 }
 
 function LoginPrompt() {
+  const router = useRouter();
+  const next = encodeURIComponent(router.asPath || '/');
   return (
     <div className="min-h-[60vh] flex items-center justify-center px-4">
       <div className="text-center max-w-md">
@@ -57,10 +60,10 @@ function LoginPrompt() {
         <h2 className="text-2xl font-bold text-mckinsey-navy mb-3">需要登录</h2>
         <p className="text-mckinsey-muted mb-8">登录后即可使用此功能</p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link href="/login" className="btn-primary text-center">
+          <Link href={`/login?next=${next}`} className="btn-primary text-center">
             登录
           </Link>
-          <Link href="/register" className="px-6 py-3 border border-mckinsey-border text-mckinsey-navy font-medium rounded-xl hover:bg-mckinsey-light transition-colors text-sm text-center">
+          <Link href={`/register?next=${next}`} className="px-6 py-3 border border-mckinsey-border text-mckinsey-navy font-medium rounded-xl hover:bg-mckinsey-light transition-colors text-sm text-center">
             注册账号
           </Link>
         </div>
@@ -86,9 +89,9 @@ function UpgradePrompt({ requiredRole }: { requiredRole: string }) {
         <h2 className="text-2xl font-bold text-mckinsey-navy mb-3">需要升级</h2>
         <p className="text-mckinsey-muted mb-2">此功能需要 <span className="text-mckinsey-gold font-semibold">{roleLabel[requiredRole] || requiredRole}</span> 权限</p>
         <p className="text-mckinsey-muted text-sm mb-8">升级后解锁全部高级功能</p>
-        <button className="btn-primary bg-gradient-to-r from-mckinsey-gold to-amber-500 hover:shadow-[0_8px_24px_rgba(197,165,114,0.4)]">
+        <Link href="/pricing" className="btn-primary inline-block bg-gradient-to-r from-mckinsey-gold to-amber-500 hover:shadow-[0_8px_24px_rgba(197,165,114,0.4)]">
           升级 VIP
-        </button>
+        </Link>
       </div>
     </div>
   );

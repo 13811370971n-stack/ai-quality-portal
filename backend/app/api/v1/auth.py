@@ -4,7 +4,8 @@ Authentication API endpoints.
 - SMS verification (Task 2)
 - Current user info
 """
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
+from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, EmailStr
 from typing import Optional
@@ -18,9 +19,23 @@ from app.services import sms as sms_service
 from app.core.security import (
     hash_password, verify_password, create_access_token,
     get_current_user, require_user,
+    security, decode_token, ACCESS_TOKEN_EXPIRE_HOURS,
 )
+from app.services.membership import effective_role, VIP_ROLES
 
 router = APIRouter()
+
+# 会话 cookie：只供 nginx 的 VIP 门禁（/api/v1/auth/vip-check）读取，用于 /bank/、/mbb/ 这类
+# 浏览器直接加载、带不上 Authorization 头的内容。API 鉴权仍然只认 Bearer，所以不引入 CSRF 面。
+SESSION_COOKIE = "aiqp_session"
+
+
+def _set_session(response: Response, request: Request, token: str) -> None:
+    response.set_cookie(
+        SESSION_COOKIE, token, max_age=ACCESS_TOKEN_EXPIRE_HOURS * 3600, path="/",
+        httponly=True, samesite="lax",
+        secure=request.headers.get("x-forwarded-proto", "").lower() == "https",
+    )
 
 
 # === Schemas ===
@@ -56,7 +71,7 @@ class UserResponse(BaseModel):
 # === Endpoints ===
 
 @router.post("/register", response_model=TokenResponse)
-async def register(req: RegisterRequest, db: Session = Depends(get_db)):
+async def register(req: RegisterRequest, request: Request, response: Response, db: Session = Depends(get_db)):
     """Register with email + password."""
     # Check if email already exists
     existing = db.query(User).filter(User.email == req.email).first()
@@ -80,6 +95,7 @@ async def register(req: RegisterRequest, db: Session = Depends(get_db)):
 
     # Generate token
     token = create_access_token(user.id, user.role)
+    _set_session(response, request, token)
     return TokenResponse(
         access_token=token,
         user={
@@ -92,7 +108,7 @@ async def register(req: RegisterRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/login", response_model=TokenResponse)
-async def login(req: LoginRequest, db: Session = Depends(get_db)):
+async def login(req: LoginRequest, request: Request, response: Response, db: Session = Depends(get_db)):
     """Login with email + password."""
     user = db.query(User).filter(User.email == req.email).first()
     if not user or not user.password_hash:
@@ -118,6 +134,7 @@ async def login(req: LoginRequest, db: Session = Depends(get_db)):
     db.commit()
 
     token = create_access_token(user.id, user.role)
+    _set_session(response, request, token)
     return TokenResponse(
         access_token=token,
         user={
@@ -132,14 +149,23 @@ async def login(req: LoginRequest, db: Session = Depends(get_db)):
 
 
 @router.get("/me", response_model=UserResponse)
-async def get_me(user: User = Depends(require_user)):
-    """Get current authenticated user info."""
+async def get_me(
+    request: Request,
+    response: Response,
+    user: User = Depends(require_user),
+    credentials: Optional[HTTPAuthorizationCredentials] = Depends(security),
+    db: Session = Depends(get_db),
+):
+    """Get current authenticated user info. Also refreshes the session cookie used by the VIP gate."""
+    role = effective_role(user, db)
+    if credentials:
+        _set_session(response, request, credentials.credentials)
     return UserResponse(
         id=user.id,
         email=user.email,
         phone=user.phone,
         nickname=user.nickname,
-        role=user.role,
+        role=role,
         avatar_url=user.avatar_url,
         is_verified=user.is_verified,
         created_at=user.created_at.isoformat() if user.created_at else None,
@@ -240,7 +266,7 @@ async def send_sms_code(req: SmsSendRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/sms/verify", response_model=TokenResponse)
-async def verify_sms_code(req: SmsVerifyRequest, db: Session = Depends(get_db)):
+async def verify_sms_code(req: SmsVerifyRequest, request: Request, response: Response, db: Session = Depends(get_db)):
     """Verify code, then log in (existing phone) or register (new phone)."""
     phone = req.phone.strip()
     if not PHONE_RE.match(phone):
@@ -290,6 +316,7 @@ async def verify_sms_code(req: SmsVerifyRequest, db: Session = Depends(get_db)):
     db.refresh(user)
 
     token = create_access_token(user.id, user.role)
+    _set_session(response, request, token)
     return TokenResponse(
         access_token=token,
         user={
@@ -337,3 +364,44 @@ async def bind_phone(req: BindPhoneRequest, user: User = Depends(require_user), 
     user.is_verified = True
     db.commit()
     return {"status": "bound", "phone": phone}
+
+
+# ============================================================
+# Session cookie + VIP gate (MBB study hub /learn/mbb, /mbb/*, question bank /bank/)
+# ============================================================
+
+@router.post("/logout")
+async def logout(response: Response):
+    """Clear the VIP-gate session cookie. The bearer token lives in the browser and is dropped there."""
+    response.delete_cookie(SESSION_COOKIE, path="/")
+    return {"ok": True}
+
+
+@router.get("/vip-check")
+async def vip_check(request: Request, db: Session = Depends(get_db)):
+    """nginx auth_request: 204 for VIP/admin, 401 not logged in, 403 logged in but not VIP.
+
+    Reads the bearer token or the session cookie. The role comes from the database (with the
+    subscription-expiry downgrade applied), never from the JWT claim, so an upgrade takes effect
+    at once and an expired plan loses access at once.
+    """
+    tokens = []
+    auth = request.headers.get("authorization") or ""
+    if auth.lower().startswith("bearer "):
+        tokens.append(auth[7:].strip())
+    if request.cookies.get(SESSION_COOKIE):
+        tokens.append(request.cookies[SESSION_COOKIE])
+    user = None
+    for tok in tokens:
+        payload = decode_token(tok) or {}
+        sub = str(payload.get("sub") or "")
+        if sub.isdigit():
+            u = db.query(User).filter(User.id == int(sub)).first()
+            if u and u.is_active:
+                user = u
+                break
+    if not user:
+        return Response(status_code=401)
+    if effective_role(user, db) not in VIP_ROLES:
+        return Response(status_code=403)
+    return Response(status_code=204)
